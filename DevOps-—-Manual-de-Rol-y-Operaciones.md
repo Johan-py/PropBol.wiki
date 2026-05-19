@@ -1,4 +1,4 @@
-<html><head></head><body>
+<html><head></head><body><h1>DevOpsCore — Manual de Rol y Operaciones</h1>
 <blockquote>
 <p><strong>Guía para Equipos DevOps en Talleres de Ingeniería de Software</strong>
 Versión 1.0 | Basado en piloto exitoso — Sprint 1 &amp; Sprint 2 &amp; Sprint 3
@@ -9,9 +9,9 @@ Versión 1.0 | Basado en piloto exitoso — Sprint 1 &amp; Sprint 2 &amp; Sprint
 <ol>
 <li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#1-prop%C3%B3sito-y-filosof%C3%ADa-del-equipo-devopscore">Propósito y Filosofía</a></li>
 <li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#2-contexto-del-piloto-y-resultados">Contexto del Piloto y Resultados</a></li>
-<li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#3-estructura-del-equipo-devopscore">Estructura del Equipo DevOps</a></li>
+<li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#3-estructura-del-equipo-devopscore">Estructura del Equipo DevOpsCore</a></li>
 <li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#4-operaciones-por-sprint">Operaciones por Sprint</a></li>
-<li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#5-est%C3%A1ndares-que-devopscore-debe-hacer-cumplir">Estándares que DevOps Debe Hacer Cumplir</a></li>
+<li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#5-est%C3%A1ndares-que-devopscore-debe-hacer-cumplir">Estándares que DevOpsCore Debe Hacer Cumplir</a></li>
 <li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#6-auditor%C3%ADas-y-seguridad">Auditorías y Seguridad</a></li>
 <li><a href="https://github.com/Johan-py/loreRepo">loreRepo — Sistema de Seguimiento y Scoring</a></li>
 <li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#8-escalamiento-y-comunicaci%C3%B3n">Escalamiento y Comunicación</a></li>
@@ -56,9 +56,9 @@ Nivel de Git al inicio | 18/70 conocimiento básico; 1 nivel profesional
 <hr>
 <p><em>Este documento es propiedad del equipo DevOpsCore. Su reproducción para fines académicos está permitida citando la fuente.</em></p></body></html># DevOpsCore — Manual de Rol y Operaciones
 
-> **Guía para Equipos DevOpsCore en Talleres de Ingeniería de Software**
-> Versión 1.0 | Basado en piloto exitoso — Sprint 1 & Sprint 2
-> _Clasificación: Uso interno del equipo DevOpsCore_
+> **Guía para Equipos DevOps en Talleres de Ingeniería de Software**
+> Versión 1.0 | Basado en piloto exitoso — Sprint 1 & Sprint 2 & Sprint 3
+> _Clasificación: Uso interno del equipo DevOps_
 
 ---
 
@@ -70,7 +70,7 @@ Nivel de Git al inicio | 18/70 conocimiento básico; 1 nivel profesional
 4. [[Operaciones por Sprint](https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#4-operaciones-por-sprint)](#4-operaciones-por-sprint)
 5. [[Estándares que DevOpsCore Debe Hacer Cumplir](https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#5-est%C3%A1ndares-que-devopscore-debe-hacer-cumplir)](#5-estándares-que-devopscore-debe-hacer-cumplir)
 6. [[Auditorías y Seguridad](https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#6-auditor%C3%ADas-y-seguridad)](#6-auditorías-y-seguridad)
-7. [[loreRepo — Sistema de Seguimiento y Scoring](https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#7-lorerepo--sistema-de-seguimiento-y-scoring)](#7-lorerepo--sistema-de-seguimiento-y-scoring)
+7. [[loreRepo — Sistema de Seguimiento y Scoring](https://github.com/Johan-py/loreRepo)](https://github.com/Johan-py/loreRepo)
 8. [[Escalamiento y Comunicación](https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#8-escalamiento-y-comunicaci%C3%B3n)](#8-escalamiento-y-comunicación)
 9. [[Onboarding para Nuevos Integrantes](https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#9-onboarding-para-nuevos-integrantes-devopscore)](#9-onboarding-para-nuevos-integrantes-devopscore)
 10. [[Glosario](https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#10-glosario)](#10-glosario)
@@ -442,7 +442,7 @@ El equipo DevOpsCore reporta directamente al **Product Owner** y a la **docente*
 
 | Versión | Fecha | Autor | Cambios |
 |---|---|---|---|
-| 1.0 | Sprint 3 — Cierre de piloto | DevOps Lead | Versión inicial basada en experiencia del piloto (Sprint 1 y 2). Documentación solicitada por el PO. |
+| 1.0 | Sprint 2 — Cierre de piloto | DevOps Lead | Versión inicial basada en experiencia del piloto (Sprint 1 y 2). Documentación solicitada por el PO. |
 
 ---
 
