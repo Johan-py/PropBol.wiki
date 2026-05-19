@@ -32,22 +32,15 @@ Contenedores | Docker + Docker Compose
 
 | # | Épica | Página |
 |---|---|---|
-| 1 | Sign In / Sign Up | [Ir a la épica](#epica-sign-in-sign-up) |
+| 1 | Sign In / Sign Up | [Ir a la épica](Epica-Sign-In-Sign-Up) |
 | 2 | HOME Page | [Ir a la épica](Epica-HOME-Page) |
-| 3 | Mi Perfil | [Ir a la épica](#epica-mi-perfil) |
-| 4 | Filter and Search | [Ir a la épica](#epica-filter-and-search) |
-| 5 | Mapas | [Ir a la épica](#epica-mapas) |
-| 6 | Página de Publicación | [Ir a la épica](#epica-pagina-de-publicacion) |
-| 7 | Cobros dentro la Plataforma | [Ir a la épica](#epica-cobros-dentro-la-plataforma) |
-| 8 | Notificaciones | [Ir a la épica](#epica-notificaciones) |
-| 9 | Comparar Propiedades | [Ir a la épica](#epica-comparar-propiedades) |
-
-<a name="epica-sign-in-sign-up"></a>
-### 1. Sign In / Sign Up
-<a name="epica-home-page"></a>
-### 2. HOME Page
-<a name="epica-home-page"></a>
-### 2. HOME Page
+| 3 | Mi Perfil | [Ir a la épica](Epica-Mi-Perfil) |
+| 4 | Filter and Search | [Ir a la épica](Epica-Filter-and-Search) |
+| 5 | Mapas | [Ir a la épica](Epica-Mapas) |
+| 6 | Página de Publicación | [Ir a la épica](Epica-Pagina-de-Publicacion) |
+| 7 | Cobros dentro la Plataforma | [Ir a la épica](Epica-Cobros-dentro-la-Plataforma) |
+| 8 | Notificaciones | [Ir a la épica](Epica-Notificaciones) |
+| 9 | Comparar Propiedades | [Ir a la épica](Epica-Comparar-Propiedades) |
 
 <hr>
 <h2>Resumen por épica</h2>
@@ -220,6 +213,8 @@ Gestiona todo el ciclo de autenticación de usuarios: registro con formulario pr
 - Flujo 2FA mediante código OTP antes de crear la sesión.
 - Cada proveedor OAuth tiene su propio módulo en `modules/auth/{proveedor}/`.
 
+> 📄 **Documentación completa de sprints:** [Épica Sign In / Sign Up — Historias de Usuario](Epica-Sign-In-Sign-Up)
+
 ---
 
 ### 2. HOME Page
@@ -236,7 +231,7 @@ La página principal de PropBol y el ecosistema de contenido asociado (blogs, ce
 - Sincronización de listados en tiempo real mediante WebSockets (socket.io).
 - Moderación de contenido con flujo de aprobación por administrador.
 
-> 📄 > 📄 **Documentación completa de sprints:** [Épica HOME Page — Historias de Usuario](../../wiki/Epica-HOME-Page)
+> 📄 **Documentación completa de sprints:** [Épica HOME Page — Historias de Usuario](Epica-HOME-Page)
 
 ---
 
@@ -251,6 +246,8 @@ Centraliza toda la gestión de la cuenta del usuario: edición de datos personal
 - Zonas personalizadas almacenadas como GeoJSON con consultas PostGIS (`ST_Within`).
 - Tema persistido con `next-themes` (localStorage); filtros de accesibilidad vía hook global.
 - Favoritos con paginación (máx. 9 por página) y modal de confirmación de eliminación.
+
+> 📄 **Documentación completa de sprints:** [Épica Mi Perfil — Historias de Usuario](Epica-Mi-Perfil)
 
 ---
 
@@ -268,6 +265,8 @@ Motor de búsqueda avanzada de propiedades con vista combinada de listado latera
 - Modo comparativo con Zustand store (máx. 4 propiedades) y telemetría de comparaciones.
 - Anti-flicker: timer de 1s antes de mostrar spinner de carga para evitar parpadeos en respuestas rápidas.
 
+> 📄 **Documentación completa de sprints:** [Épica Filter and Search — Historias de Usuario](Epica-Filter-and-Search)
+
 ---
 
 ### 5. Mapas
@@ -282,6 +281,8 @@ Experiencia de visualización geoespacial de propiedades sobre mapa interactivo 
 - Privacidad de ubicación: si `verticesDifuminado` está presente, se muestra el polígono y se ocultan las coordenadas exactas.
 - Geometrías persistidas como GeoJSON JSONB en PostgreSQL.
 - Detección de dispositivo (`navigator.userAgent`) para deep link a Google Maps (Android/Desktop) o Apple Maps (iOS).
+
+> 📄 **Documentación completa de sprints:** [Épica Mapas — Historias de Usuario](Epica-Mapas)
 
 ---
 
@@ -298,6 +299,8 @@ Flujo guiado de 3 pasos para publicar una propiedad: registro de datos del inmue
 - Vista de detalle con SSR para SEO y carga lazy de galería.
 - Modal de confirmación obligatorio antes de eliminar una publicación.
 
+> 📄 **Documentación completa de sprints:** [Épica Página de Publicación — Historias de Usuario](Epica-Pagina-de-Publicacion)
+
 ---
 
 ### 7. Cobros dentro la Plataforma
@@ -312,6 +315,8 @@ Sistema de suscripciones y pagos que permite a los usuarios adquirir planes para
 - Polling de estado de pago desde el frontend mientras el QR está activo.
 - Job `suscripcion.job.ts` para verificar vencimientos de planes de forma programada.
 - Planes definidos en BD (básico, estándar, premium, pro — mensual/anual).
+
+> 📄 **Documentación completa de sprints:** [Épica Cobros dentro la Plataforma — Historias de Usuario](Epica-Cobros-dentro-la-Plataforma)
 
 ---
 
@@ -329,6 +334,8 @@ Sistema de notificaciones en tiempo real que informa al usuario sobre eventos re
 - Tipos de notificación: `GENERAL`, `BLOG_APROBADO`, `BLOG_RECHAZADO`, `BLOG_PENDIENTE`.
 - Canal adicional: notificaciones vía WhatsApp (Evolution API) y email SMTP.
 
+> 📄 **Documentación completa de sprints:** [Épica Notificaciones — Historias de Usuario](Epica-Notificaciones)
+
 ---
 
 ### 9. Comparar Propiedades
@@ -343,3 +350,5 @@ Permite al usuario seleccionar hasta 4 propiedades desde la búsqueda o el detal
 - Mínimo 2 propiedades para crear una comparación; no se permiten duplicados.
 - Registro analítico silencioso: POST a `/api/comparaciones` al abrir la matriz (telemetría).
 - Categorías disponibles: CASA, DEPARTAMENTO, TERRENO, OFICINA, CUARTO.
+
+> 📄 **Documentación completa de sprints:** [Épica Comparar Propiedades — Historias de Usuario](Epica-Comparar-Propiedades)
