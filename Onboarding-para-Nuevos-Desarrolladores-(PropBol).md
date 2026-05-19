@@ -1,5 +1,3 @@
-# Onboarding para Nuevos Desarrolladores (PropBol)
-
 > Guía oficial de incorporación técnica para desarrolladores de PropBol  
 > Versión 1.0  
 > Clasificación: Uso interno del equipo de desarrollo
