@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Documentación de Desarrollo — PropBol</h1>
+<!--StartFragment--><html><head></head><body>
 <p><strong>Versión:</strong> 1.0 | <strong>Repositorio:</strong> Monorepo (pnpm workspace) | <strong>Equipo:</strong> PropBol Dev Team</p>
 <hr>
 <p>PropBol es una plataforma web para la compra, venta y gestión de inmuebles en Bolivia. El sistema está construido sobre una arquitectura moderna desacoplada: frontend en <strong>Next.js (App Router)</strong> con TypeScript y Tailwind CSS, backend en <strong>Node.js + TypeScript + Prisma</strong> sobre PostgreSQL, desplegados de forma independiente (Vercel / Render) y orquestados en un monorepo con pnpm.</p>
@@ -26,6 +26,21 @@ OAuth | Google, Facebook, Discord, LinkedIn
 CI/CD | GitHub Actions
 Contenedores | Docker + Docker Compose
 
+---
+
+## Épicas
+
+| # | Épica | Página |
+|---|---|---|
+| 1 | Sign In / Sign Up | [Ir a la épica](#) |
+| 2 | HOME Page | [Ir a la épica](../../wiki/Epica-HOME-Page) |
+| 3 | Mi Perfil | [Ir a la épica](#) |
+| 4 | Filter and Search | [Ir a la épica](#) |
+| 5 | Mapas | [Ir a la épica](#) |
+| 6 | Página de Publicación | [Ir a la épica](#) |
+| 7 | Cobros dentro la Plataforma | [Ir a la épica](#) |
+| 8 | Notificaciones | [Ir a la épica](#) |
+| 9 | Comparar Propiedades | [Ir a la épica](#) |
 
 <hr>
 <h2>Resumen por épica</h2>
@@ -181,22 +196,6 @@ Esta sección de la Wiki concentra toda la documentación técnica del equipo de
 - **Ramas:** `main` (producción) → `develop` (integración) → `feature/nombre_HU`.
 - **Variables de entorno:** en `backend/.env` — **nunca commitear**.
 - **Linting:** ESLint configurado en `eslint.config.mjs`.
-
----
-
-## Épicas
-
-| # | Épica | Página |
-|---|---|---|
-| 1 | Sign In / Sign Up | [Ir a la épica](#) |
-| 2 | HOME Page | [Ir a la épica](../../wiki/Epica-HOME-Page) |
-| 3 | Mi Perfil | [Ir a la épica](#) |
-| 4 | Filter and Search | [Ir a la épica](#) |
-| 5 | Mapas | [Ir a la épica](#) |
-| 6 | Página de Publicación | [Ir a la épica](#) |
-| 7 | Cobros dentro la Plataforma | [Ir a la épica](#) |
-| 8 | Notificaciones | [Ir a la épica](#) |
-| 9 | Comparar Propiedades | [Ir a la épica](#) |
 
 ---
 
