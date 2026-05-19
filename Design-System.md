@@ -1,58 +1,77 @@
-# 🎨 Design System - PROPBOL
+# 🎨 PROPBOL Design System
 
-Sistema completo de diseño de PROPBOL. Navegación rápida entre secciones.
+Sistema de diseño oficial de PROPBOL.  
+Define colores, tipografía, componentes, iconografía y lineamientos visuales para mantener consistencia en toda la plataforma.
 
 ---
 
-## 📑 Índice de Contenidos
+# 📑 Índice
 
-**Selecciona una sección para ir directamente:**
-
+- [🎯 Objetivo](#-objetivo)
 - [🎨 Color Palette](#-color-palette)
 - [📝 Typography](#-typography)
 - [🧩 Components](#-components)
 - [🎯 Icons](#-icons)
+- [📐 Layout & Spacing](#-layout--spacing)
+- [📱 Responsive Design](#-responsive-design)
+- [♿ Accesibilidad](#-accesibilidad)
+- [🖼️ Recursos Visuales](#️-recursos-visuales)
+
+---
+
+# 🎯 Objetivo
+
+El Design System de PROPBOL busca:
+
+- Mantener consistencia visual.
+- Mejorar accesibilidad y UX.
+- Reducir duplicación de componentes.
+- Facilitar escalabilidad del frontend.
+- Estandarizar patrones UI/UX.
+- Centralizar estilos reutilizables.
 
 ---
 
 # 🎨 Color Palette
 
-## Paleta de Colores PROPBOL
+## Paleta Principal
 
-Paleta de colores del proyecto PROPBOL. Diseñada para máxima accesibilidad y consistencia visual.
+| Elemento | Color | Hex | Tailwind |
+|---|---|---|---|
+| Primario | 🟠 Amber | `#D97706` | `amber-600` |
+| Texto Principal | ⬛ Stone 900 | `#292524` | `stone-900` |
+| Texto Secundario | 🟤 Stone 600 | `#78716c` | `stone-600` |
+| Bordes | ⬜ Stone 100 | `#f5f5f4` | `stone-100` |
+| Surface | ⚪ White | `#ffffff` | `white` |
 
-### 📐 Principios de Diseño
+---
 
-- ✅ **Accesibilidad:** Cumple WCAG AA (contraste mínimo 4.5:1)
-- ✅ **Consistencia:** Mismos colores en toda la aplicación
-- ✅ **Escalabilidad:** Fácil de mantener y actualizar
-- ✅ **Simplicidad:** 5 colores principales (no múltiples variaciones)
+## Colores Semánticos
 
-### 🌞 Paleta Principal
+| Tipo | Color | Hex |
+|---|---|---|
+| Success | 🟢 Green | `#10b981` |
+| Error | 🔴 Red | `#ef4444` |
+| Info | 🔵 Blue | `#3b82f6` |
+| Warning | 🟡 Yellow | `#f59e0b` |
 
-| Elemento | Color | Hex | RGB | Clase CSS | Uso |
-|----------|-------|-----|-----|-----------|-----|
-| Primario (Acentos) | 🟠 Amber | `#D97706` | `217, 119, 6` | `amber-600` | Botones, enlaces, highlights, badges |
-| Títulos | ⬛ Stone 900 | `#292524` | `41, 37, 36` | `stone-900` | H1, H2, H3, títulos principales |
-| Texto Secundario | 🟤 Stone 600 | `#78716c` | `120, 113, 108` | `stone-600` | Body text, párrafos, descripciones |
-| Bordes y Fondos | ⬜ Stone 100 | `#f5f5f4` | `245, 245, 244` | `stone-100` | Bordes de inputs, separadores, fondos sutiles |
-| Superficies (Tarjetas) | ⚪ White | `#ffffff` | `255, 255, 255` | `white` | Cards, modales, fondos de componentes |
+---
 
-### 🎨 Colores Semánticos
+## Principios
 
-| Tipo | Color | Hex | RGB | Uso |
-|------|-------|-----|-----|-----|
-| Éxito | 🟢 Green | `#10b981` | `16, 185, 129` | Checkmarks, confirmaciones, éxito |
-| Error/Alerta | 🔴 Red | `#ef4444` | `239, 68, 68` | Errores, alertas, botones destructivos |
-| Información | 🔵 Blue | `#3b82f6` | `59, 130, 246` | Información, links, tooltips |
-| Advertencia | 🟡 Yellow | `#f59e0b` | `245, 158, 11` | Advertencias, validaciones pendientes |
+- WCAG AA
+- Contraste mínimo 4.5:1
+- Consistencia entre pantallas
+- Minimalismo visual
+- Paleta reducida y mantenible
 
-### 💻 Implementación en Tailwind CSS
+---
 
-**Configuración:**
+## Configuración Tailwind
 
-```typescript
+```ts
 // tailwind.config.ts
+
 module.exports = {
   theme: {
     extend: {
@@ -68,484 +87,458 @@ module.exports = {
 }
 ```
 
-**Uso en Componentes:**
+---
+
+## Uso recomendado
+
+### Botones
 
 ```jsx
-// Botón Primario
-<button className="bg-amber-600 text-white hover:bg-amber-700">
-  Enviar
-</button>
-
-// Texto Títulos
-<h1 className="text-stone-900">Título Principal</h1>
-
-// Texto Secundario
-<p className="text-stone-600">Párrafo descriptivo</p>
-
-// Card
-<div className="bg-white border border-stone-100 rounded-lg p-4">
-  Contenido
-</div>
-
-// Estados
-<p className="text-green-600">✓ Éxito</p>
-<p className="text-red-600">✗ Error</p>
-<p className="text-blue-600">ℹ Información</p>
+bg-amber-600 text-white hover:bg-amber-700
 ```
 
-### 🎯 Casos de Uso
+---
 
-**Botones:**
-- Primario: `bg-amber-600 text-white`
-- Secundario: `bg-stone-200 text-stone-900`
-- Peligro: `bg-red-500 text-white`
-- Deshabilitado: `bg-stone-100 text-stone-400`
+### Cards
 
-**Inputs y Formularios:**
-- Background: `bg-white`
-- Border: `border-stone-200`
-- Border Focus: `border-amber-600`
-- Error: `border-red-500`
+```jsx
+bg-white border border-stone-100 shadow-sm
+```
 
-**Cards/Tarjetas:**
-- Background: `bg-white`
-- Borde: `border-stone-200`
-- Sombra: `shadow-sm`
+---
 
-**Textos:**
-- Títulos: `text-stone-900`
-- Párrafos: `text-stone-600`
-- Links: `text-amber-600`
-- Errores: `text-red-600`
-- Éxito: `text-green-600`
+### Inputs
 
-### ✅ Accesibilidad
+```jsx
+border-stone-200 focus:border-amber-600
+```
 
-**Ratios de Contraste (WCAG AA)**
+---
 
-Todos los colores cumplen con WCAG AA (4.5:1 mínimo):
+### Textos
 
-- ✅ Amber sobre White: **5.2:1**
-- ✅ Stone 900 sobre White: **15:1**
-- ✅ Stone 600 sobre White: **6.5:1**
-- ✅ Green sobre White: **4.8:1**
-- ✅ Red sobre White: **5.1:1**
+```jsx
+text-stone-900
+text-stone-600
+text-amber-600
+```
 
 ---
 
 # 📝 Typography
 
-## Sistema Tipográfico PROPBOL
+## Familias
 
-Dos familias de fuentes para máxima legibilidad y jerarquía visual.
+| Fuente | Uso |
+|---|---|
+| Montserrat | Títulos |
+| Inter | Body text |
 
-### 🔤 Familias de Fuentes
+---
 
-**Montserrat (Títulos)**
-- Uso: H1, H2, H3, encabezados
-- Peso: Bold (700)
-- Características: Geométrica, moderna, profesional
+## Configuración
 
-**Inter (Cuerpo)**
-- Uso: Párrafos, body text, labels
-- Peso: Regular (400), Medium (500)
-- Características: Clara, neutral, optimizada para pantalla
+```tsx
+// next/font/google
 
-### 📐 Escala Tipográfica
+import { Montserrat, Inter } from 'next/font/google'
 
-**Encabezados:**
+export const montserrat = Montserrat({
+  subsets: ['latin'],
+  weight: ['700']
+})
 
-| Nivel | Tamaño | Peso | Altura | Ejemplo | Clase CSS |
-|-------|--------|------|--------|---------|-----------|
-| H1 | 36px / 2.25rem | 700 | 1.2 | El rápido zorro marrón | `text-4xl font-bold` |
-| H2 | 30px / 1.875rem | 700 | 1.3 | Salta sobre el perro perezoso | `text-3xl font-bold` |
-| H3 | 20px / 1.25rem | 700 | 1.4 | Visualización de datos | `text-xl font-bold` |
+export const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500']
+})
+```
 
-**Cuerpo de Texto:**
+---
 
-| Tipo | Tamaño | Peso | Altura | Ejemplo | Clase CSS |
-|------|--------|------|--------|---------|-----------|
-| Párrafo | 16px / 1rem | 400 | 1.6 | Lorem ipsum dolor sit amet... | `text-base leading-relaxed` |
-| Small | 14px / 0.875rem | 400 | 1.5 | Texto pequeño o footnotes | `text-sm` |
+# Escala Tipográfica
 
-### 💻 Implementación
+## Headings
 
-**Google Fonts Setup (Next.js):**
+| Nivel | Tamaño | Peso |
+|---|---|---|
+| H1 | 36px | 700 |
+| H2 | 30px | 700 |
+| H3 | 20px | 700 |
+
+---
+
+## Body
+
+| Tipo | Tamaño |
+|---|---|
+| Paragraph | 16px |
+| Small | 14px |
+
+---
+
+## Clases Tailwind
 
 ```jsx
-// _document.tsx
-import { Html, Head, Main, NextScript } from 'next/document'
-
-export default function Document() {
-  return (
-    <Html>
-      <Head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Inter:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
-      </Head>
-      <body>
-        <Main />
-        <NextScript />
-      </body>
-    </Html>
-  )
-}
-```
-
-**Tailwind Config:**
-
-```typescript
-// tailwind.config.ts
-module.exports = {
-  theme: {
-    fontFamily: {
-      'montserrat': ['Montserrat', 'sans-serif'],
-      'inter': ['Inter', 'sans-serif'],
-      'sans': ['Inter', 'sans-serif'],
-    }
-  }
-}
-```
-
-### 🎨 Ejemplos de Uso
-
-**En React:**
-
-```jsx
-export function Heading({ level = 1, children }) {
-  const classes = {
-    1: 'text-4xl font-bold',
-    2: 'text-3xl font-bold',
-    3: 'text-xl font-bold'
-  }
-  
-  const Tag = `h${level}`
-  return <Tag className={classes[level]}>{children}</Tag>
-}
-
-// Uso
-<Heading level={1}>El rápido zorro marrón</Heading>
-<Heading level={2}>Subtítulo</Heading>
-<p className="text-base leading-relaxed">Párrafo de texto...</p>
-<small className="text-sm">Texto pequeño</small>
-```
-
-### 📊 Jerarquía Tipográfica
-
-```
-┌─────────────────────────────────┐
-│ H1 - 36px (2.25rem)             │
-│ El rápido zorro marrón          │
-└─────────────────────────────────┘
-  │
-  ├─ H2 - 30px (1.875rem)
-  │  Salta sobre el perro perezoso
-  │
-  ├─ H3 - 20px (1.25rem)
-  │  Visualización de datos
-  │
-  ├─ P - 16px (1rem)
-  │  Lorem ipsum dolor sit amet...
-  │
-  └─ Small - 14px (0.875rem)
-     Texto pequeño o metadata
+text-4xl font-bold
+text-3xl font-bold
+text-xl font-bold
+text-base leading-relaxed
+text-sm
 ```
 
 ---
 
 # 🧩 Components
 
-## Componentes Reutilizables PROPBOL
+## Filosofía
 
-Componentes UI construidos con Tailwind CSS y React.
+Todos los componentes deben:
 
-### 📋 Componentes Disponibles
+- ser reutilizables
+- desacoplados
+- accesibles
+- tipados
+- responsive
+- consistentes
 
-**Navegación**
+---
 
-- **Breadcrumbs (Migas de pan)**
-  - Uso: Navegación jerárquica
-  - Ubicación: Encima del contenido principal
-  - Ejemplo: Inicio > Propiedades > Residencia Moderna
-  - Estado: ✅ Listo
+# Buttons
 
-**Feedback y Estados**
+## Variantes
 
-- **Loading States (Skeletons)**
-  - Uso: Mostrar carga de contenido
-  - Patrón: Silueta del contenido mientras carga
-  - Beneficio: Mejora percepción de velocidad
-  - Estado: ✅ Listo
+| Variante | Clase |
+|---|---|
+| Primary | `bg-amber-600 text-white` |
+| Secondary | `bg-stone-200 text-stone-900` |
+| Danger | `bg-red-500 text-white` |
+| Disabled | `bg-stone-100 text-stone-400` |
 
-- **Error Pages**
-  - 404: "La página que buscas no existe"
-  - 500: "Algo falló en nuestros servidores"
-  - Botones: "Volver al Inicio" / "Reintentar"
-  - Estado: ✅ Listo
+---
 
-**Contenido**
+## Ejemplo
 
-- **Property Grid**
-  - Diseño: Responsive (1 mobile, 2 tablet, 3 desktop)
-  - Elementos: Cards con imagen, título, precio, ubicación
-  - Interacción: Hover effects, badges "En Venta"
-  - Estado: ✅ Listo
-
-- **Cards**
-  - Estructura: Imagen (con badge) → Título → Descripción → Precio (amber) → Ubicación → Specs (dormitorios, baños, m²)
-  - Estado: ✅ Listo
-
-**Filtrado**
-
-- **Filtros (Navegación por Facetas)**
-  - Panel: Tipo de Propiedad (checkboxes) + Rango de Precio (slider)
-  - Activos: Casas ✕ + $50k - $450k ✕
-  - Comportamiento: Lista se actualiza automáticamente
-  - Estado: ✅ Listo
-
-**Interactividad**
-
-- **Modales**
-  - Estructura: Encabezado → Mensaje → Botones (Cancelar, Confirmar)
-  - Ejemplo: "¿Eliminar propiedad?"
-  - Estado: ✅ Listo
-
-- **Drawers (Menús Laterales)**
-  - Uso: Filtros, menús de navegación
-  - Animación: Slide in desde la derecha
-  - Cerrar: Click afuera o botón X
-  - Estado: ✅ Listo
-
-- **Toasts (Notificaciones)**
-  - Tipos: Éxito (verde), Error (rojo), Info (azul)
-  - Duración: Auto-close 3-5 segundos
-  - Estado: ✅ Listo
-
-- **Tooltips**
-  - Trigger: Hover en icono info (?)
-  - Contenido: "Más información aquí"
-  - Posición: Auto (top, bottom, left, right)
-  - Estado: ✅ Listo
-
-- **Accordions (FAQs)**
-  - Estructura: Pregunta → Respuesta (abre/cierra)
-  - Ejemplo: "¿Cómo publico una propiedad?"
-  - Estado: ✅ Listo
-
-### 💻 Ejemplos de Implementación
-
-**Button Component:**
-
-```jsx
-export function Button({ variant = 'primary', children, ...props }) {
-  const styles = {
-    primary: 'bg-amber-600 text-white hover:bg-amber-700',
-    secondary: 'bg-stone-200 text-stone-900 hover:bg-stone-300',
-    danger: 'bg-red-500 text-white hover:bg-red-600',
-    disabled: 'bg-stone-100 text-stone-400 cursor-not-allowed'
-  }
-  
-  return (
-    <button className={`px-4 py-2 rounded-lg font-medium ${styles[variant]}`} {...props}>
-      {children}
-    </button>
-  )
-}
-
-// Uso
-<Button variant="primary">Enviar</Button>
-<Button variant="secondary">Cancelar</Button>
-<Button variant="danger">Eliminar</Button>
+```tsx
+<Button variant="primary">
+  Guardar
+</Button>
 ```
 
-**Card Component:**
+---
 
-```jsx
-export function Card({ title, description, price, location, image }) {
-  return (
-    <div className="bg-white rounded-lg border border-stone-100 overflow-hidden shadow-sm hover:shadow-md transition">
-      <img src={image} alt={title} className="w-full h-48 object-cover" />
-      <div className="p-4">
-        <h3 className="text-lg font-bold text-stone-900">{title}</h3>
-        <p className="text-stone-600 text-sm mt-2">{description}</p>
-        <p className="text-amber-600 font-bold text-lg mt-3">${price}</p>
-        <p className="text-stone-500 text-sm flex items-center mt-2">
-          📍 {location}
-        </p>
-      </div>
-    </div>
-  )
-}
+# Cards
+
+## Estructura
+
+```txt
+Imagen
+→ Badge
+→ Título
+→ Descripción
+→ Precio
+→ Ubicación
+→ Specs
 ```
 
-**Input Component:**
+---
+
+## Estilos
 
 ```jsx
-export function Input({ label, error, ...props }) {
-  return (
-    <div className="mb-4">
-      {label && <label className="block text-sm font-medium text-stone-900 mb-2">{label}</label>}
-      <input
-        className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 ${
-          error 
-            ? 'border-red-500 focus:ring-red-200' 
-            : 'border-stone-200 focus:ring-amber-200'
-        }`}
-        {...props}
-      />
-      {error && <p className="text-red-600 text-sm mt-1">{error}</p>}
-    </div>
-  )
-}
+bg-white
+rounded-xl
+border
+shadow-sm
+hover:shadow-md
+transition
 ```
+
+---
+
+# Inputs
+
+## Estados
+
+| Estado | Clase |
+|---|---|
+| Default | `border-stone-200` |
+| Focus | `border-amber-600` |
+| Error | `border-red-500` |
+
+---
+
+# Toasts
+
+## Tipos
+
+- success
+- error
+- info
+- warning
+
+---
+
+# Drawers
+
+## Uso
+
+- filtros
+- navegación mobile
+- sidebars
+
+---
+
+# Modals
+
+## Estructura
+
+```txt
+Header
+→ Body
+→ Actions
+```
+
+---
+
+# Tooltips
+
+## Uso
+
+Hover contextual.
+
+---
+
+# Accordions
+
+## Uso
+
+FAQs y contenido colapsable.
+
+---
+
+# Property Grid
+
+## Responsive
+
+| Breakpoint | Columnas |
+|---|---|
+| Mobile | 1 |
+| Tablet | 2 |
+| Desktop | 3 |
 
 ---
 
 # 🎯 Icons
 
-## Iconografía PROPBOL
+## Librería Oficial
 
-Librería de iconos: **Lucide Icons**
+```bash
+lucide-react
+```
 
-Referencia: https://lucide.dev/
+---
 
-### 📋 Categorías de Iconos
-
-**Propiedades**
-- 🏠 Propiedad / Casa
-- 🏢 Edificio / Departamento
-
-**Ubicación**
-- 📍 Ubicación / Pin
-- 🗺️ Mapa
-
-**Características**
-- 🛏️ Dormitorios
-- 🚿 Baños
-- 📐 Metros²
-
-**Precios**
-- 💵 Precio / Dinero
-
-**Acciones**
-- 🔍 Buscar
-- 🎯 Filtros
-- ❤️ Favoritos
-- 📅 Citas
-- 🔗 Compartir
-
-**Media**
-- 🖼️ Galería / Fotos
-
-**Comunicación**
-- 💬 Contacto / Chat
-- 📞 Teléfono
-
-**Usuario**
-- 👤 Usuario / Perfil
-- 🔔 Notificaciones
-- 🔒 Seguridad
-- 🔐 Privacidad
-- ⚙️ Configuración
-
-**Sistema**
-- ☰ Menú
-- 📊 Dashboard
-- 📈 Métricas
-
-**Estados**
-- ✅ Éxito / Check
-- ⚠️ Alerta
-
-**Plataformas**
-- 🌐 Web
-- 📱 Móvil
-
-### 💻 Instalación y Uso
-
-**Instalación:**
+## Instalación
 
 ```bash
 npm install lucide-react
 ```
 
-**Importación y Uso:**
+---
+
+## Categorías
+
+### Propiedades
+
+- Home
+- Building
+
+---
+
+### Ubicación
+
+- MapPin
+- Map
+
+---
+
+### Características
+
+- Bed
+- Bath
+- Square
+
+---
+
+### Acciones
+
+- Search
+- Heart
+- Share
+- Filter
+
+---
+
+### Usuario
+
+- User
+- Bell
+- Shield
+- Settings
+
+---
+
+## Tamaños
+
+| Tamaño | Clase |
+|---|---|
+| Small | `w-4 h-4` |
+| Medium | `w-5 h-5` |
+| Large | `w-8 h-8` |
+| XL | `w-12 h-12` |
+
+---
+
+## Colores
 
 ```jsx
-import { Home, MapPin, Bed, Bath, Square, DollarSign } from 'lucide-react'
-
-export function PropertyCard() {
-  return (
-    <div className="property-card">
-      <h3>Residencia Moderna</h3>
-      
-      <div className="specs">
-        <div className="spec flex items-center gap-2">
-          <Bed className="w-5 h-5 text-amber-600" />
-          <span>4 Dormitorios</span>
-        </div>
-        
-        <div className="spec flex items-center gap-2">
-          <Bath className="w-5 h-5 text-amber-600" />
-          <span>3 Baños</span>
-        </div>
-        
-        <div className="spec flex items-center gap-2">
-          <Square className="w-5 h-5 text-amber-600" />
-          <span>320m²</span>
-        </div>
-      </div>
-      
-      <div className="price flex items-center gap-2">
-        <DollarSign className="w-5 h-5" />
-        <span className="text-amber-600 font-bold">$250,000</span>
-      </div>
-      
-      <div className="location flex items-center gap-2">
-        <MapPin className="w-4 h-4 text-amber-600" />
-        <span className="text-stone-600">Cochabamba, Zona Norte</span>
-      </div>
-    </div>
-  )
-}
-```
-
-### 🎨 Tamaños Comunes
-
-```jsx
-// Pequeño (UI elements, labels)
-<Icon className="w-4 h-4" />
-
-// Mediano (buttons, navigation)
-<Icon className="w-5 h-5" />
-
-// Grande (destacados, cards)
-<Icon className="w-8 h-8" />
-
-// Extra grande (hero sections)
-<Icon className="w-12 h-12" />
-```
-
-### 🎯 Uso con Colores
-
-```jsx
-// Primario (Amber)
-<Icon className="w-5 h-5 text-amber-600" />
-
-// Éxito (Green)
-<Icon className="w-5 h-5 text-green-600" />
-
-// Error (Red)
-<Icon className="w-5 h-5 text-red-600" />
-
-// Información (Blue)
-<Icon className="w-5 h-5 text-blue-600" />
+text-amber-600
+text-green-600
+text-red-600
+text-blue-600
 ```
 
 ---
 
-**Última actualización:** 20 de Marzo, 2025
+# 📐 Layout & Spacing
+
+## Sistema de Espaciado
+
+Basado en múltiplos de 4.
+
+| Clase | Valor |
+|---|---|
+| p-1 | 4px |
+| p-2 | 8px |
+| p-4 | 16px |
+| p-6 | 24px |
+| p-8 | 32px |
+
+---
+
+## Border Radius
+
+| Clase | Valor |
+|---|---|
+| rounded-md | 6px |
+| rounded-lg | 8px |
+| rounded-xl | 12px |
+| rounded-2xl | 16px |
+
+---
+
+## Sombras
+
+| Clase | Uso |
+|---|---|
+| shadow-sm | Cards |
+| shadow-md | Hover |
+| shadow-lg | Modals |
+
+---
+
+# 📱 Responsive Design
+
+## Breakpoints
+
+| Breakpoint | Tamaño |
+|---|---|
+| sm | 640px |
+| md | 768px |
+| lg | 1024px |
+| xl | 1280px |
+
+---
+
+## Reglas
+
+- Mobile First
+- Sidebar → Drawer en mobile
+- Grid adaptable
+- Touch-friendly
+- Bottom Sheets en móvil
+
+---
+
+# ♿ Accesibilidad
+
+## Reglas
+
+- WCAG AA
+- Navegación por teclado
+- Focus visible
+- aria-labels
+- Contraste correcto
+- Inputs accesibles
+
+---
+
+## Estados Focus
+
+```jsx
+focus:outline-none
+focus:ring-2
+focus:ring-amber-200
+```
+
+---
+
+# 🖼️ Recursos Visuales
+
+---
+
+# 🏠 Homepage
+
+<img width="1909" height="950" alt="screenshot-2026-05-18_23:05:24" src="https://github.com/user-attachments/assets/575d20e6-c667-4566-8090-1e04cfa99a0f" />
+
+---
+
+# 🏘️ Publicaciones
+
+<img width="1909" height="939" alt="screenshot-2026-05-18_23:05:38" src="https://github.com/user-attachments/assets/c30f7e52-3510-4fe6-8eae-e67b5739387b" />
+
+---
+
+# 📰 Blogs
+
+<img width="1903" height="945" alt="screenshot-2026-05-18_23:05:44" src="https://github.com/user-attachments/assets/d636d090-adde-41e9-a543-8c56d2ce36e5" />
+
+---
+
+# ✅ Reglas Finales del Design System
+
+## Todo componente nuevo debe:
+
+- usar Tailwind
+- seguir esta paleta
+- respetar tipografía oficial
+- ser responsive
+- ser accesible
+- reutilizar componentes existentes
+- evitar inline styles
+- mantener consistencia visual
+
+---
+
+# 🚀 Objetivo Final
+
+El Design System debe permitir:
+
+- construir features rápido
+- mantener consistencia
+- mejorar UX
+- reducir deuda técnica
+- escalar frontend sin caos visual
+
+---
