@@ -56,22 +56,6 @@ Nivel de Git al inicio | 18/70 conocimiento básico; 1 nivel profesional
 
 ---
 
-## Tabla de Contenidos
-
-1. [[Propósito y Filosofía](https://github.com/Johan-py/PropBol/wiki/DevOps-%E2%80%94-Manual-de-Rol-y-Operaciones/_edit#1-prop%C3%B3sito-y-filosof%C3%ADa-del-equipo-devopscore)](#1-propósito-y-filosofía-del-equipo-devopscore)
-2. [[Contexto del Piloto y Resultados](https://github.com/Johan-py/PropBol/wiki/DevOps-%E2%80%94-Manual-de-Rol-y-Operaciones/_edit#2-contexto-del-piloto-y-resultados)](#2-contexto-del-piloto-y-resultados)
-3. [[Estructura del Equipo DevOpsCore](https://github.com/Johan-py/PropBol/wiki/DevOps-%E2%80%94-Manual-de-Rol-y-Operaciones/_edit#3-estructura-del-equipo-devopscore)](#3-estructura-del-equipo-devopscore)
-4. [[Operaciones por Sprint](https://github.com/Johan-py/PropBol/wiki/DevOps-%E2%80%94-Manual-de-Rol-y-Operaciones/_edit#4-operaciones-por-sprint)](#4-operaciones-por-sprint)
-5. [[Estándares que DevOpsCore Debe Hacer Cumplir](https://github.com/Johan-py/PropBol/wiki/DevOps-%E2%80%94-Manual-de-Rol-y-Operaciones/_edit#5-est%C3%A1ndares-que-devopscore-debe-hacer-cumplir)](#5-estándares-que-devopscore-debe-hacer-cumplir)
-6. [[Auditorías y Seguridad](https://github.com/Johan-py/PropBol/wiki/DevOps-%E2%80%94-Manual-de-Rol-y-Operaciones/_edit#6-auditor%C3%ADas-y-seguridad)](#6-auditorías-y-seguridad)
-7. [[loreRepo — Sistema de Seguimiento y Scoring](https://github.com/Johan-py/loreRepo)](https://github.com/Johan-py/loreRepo)
-8. [[Escalamiento y Comunicación](https://github.com/Johan-py/PropBol/wiki/DevOps-%E2%80%94-Manual-de-Rol-y-Operaciones/_edit#8-escalamiento-y-comunicaci%C3%B3n)](#8-escalamiento-y-comunicación)
-9. [[Onboarding para Nuevos Integrantes](https://github.com/Johan-py/PropBol/wiki/DevOps-%E2%80%94-Manual-de-Rol-y-Operaciones/_edit#9-onboarding-para-nuevos-integrantes-devopscore)](#9-onboarding-para-nuevos-integrantes-devopscore)
-10. [[Glosario](https://github.com/Johan-py/PropBol/wiki/DevOps-%E2%80%94-Manual-de-Rol-y-Operaciones/_edit#10-glosario)](#10-glosario)
-11. [[Control de Versiones del Documento](https://github.com/Johan-py/PropBol/wiki/DevOps-%E2%80%94-Manual-de-Rol-y-Operaciones/_edit#11-control-de-versiones-del-documento)](#11-control-de-versiones-del-documento)
-
----
-
 ## 1. Propósito y Filosofía del Equipo DevOpsCore
 
 El equipo DevOpsCore nació como respuesta a un desafío estructural real: coordinar hasta 70 desarrolladores distribuidos en múltiples equipos Scrum, con niveles muy heterogéneos de madurez técnica y cultural. Su misión no es ejecutar el trabajo de los demás equipos, sino **crear las condiciones para que ese trabajo fluya sin fricción**.
