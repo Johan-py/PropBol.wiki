@@ -1,5 +1,3 @@
-# DevOpsCore — Manual de Rol y Operaciones
-
 > **Guía para Equipos DevOps en Talleres de Ingeniería de Software**  
 > Versión 1.1 — Basado en piloto exitoso (Sprint 1 · Sprint 2 · Sprint 3)  
 > Clasificación: Uso interno del equipo DevOpsCore
