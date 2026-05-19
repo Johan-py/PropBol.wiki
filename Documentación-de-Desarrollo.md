@@ -32,15 +32,15 @@ Contenedores | Docker + Docker Compose
 
 | # | Épica | Página |
 |---|---|---|
-| 1 | Sign In / Sign Up | [Ir a la épica](#) |
-| 2 | HOME Page | [Ir a la épica](../../wiki/Epica-HOME-Page) |
-| 3 | Mi Perfil | [Ir a la épica](#) |
-| 4 | Filter and Search | [Ir a la épica](#) |
-| 5 | Mapas | [Ir a la épica](#) |
-| 6 | Página de Publicación | [Ir a la épica](#) |
-| 7 | Cobros dentro la Plataforma | [Ir a la épica](#) |
-| 8 | Notificaciones | [Ir a la épica](#) |
-| 9 | Comparar Propiedades | [Ir a la épica](#) |
+| 1 | Sign In / Sign Up | [Ir a la épica](#epica-sign-in-sign-up) |
+| 2 | HOME Page | [Ir a la épica](#epica-home-page) |
+| 3 | Mi Perfil | [Ir a la épica](#epica-mi-perfil) |
+| 4 | Filter and Search | [Ir a la épica](#epica-filter-and-search) |
+| 5 | Mapas | [Ir a la épica](#epica-mapas) |
+| 6 | Página de Publicación | [Ir a la épica](#epica-pagina-de-publicacion) |
+| 7 | Cobros dentro la Plataforma | [Ir a la épica](#epica-cobros-dentro-la-plataforma) |
+| 8 | Notificaciones | [Ir a la épica](#epica-notificaciones) |
+| 9 | Comparar Propiedades | [Ir a la épica](#epica-comparar-propiedades) |
 
 <hr>
 <h2>Resumen por épica</h2>
@@ -229,7 +229,7 @@ La página principal de PropBol y el ecosistema de contenido asociado (blogs, ce
 - Sincronización de listados en tiempo real mediante WebSockets (socket.io).
 - Moderación de contenido con flujo de aprobación por administrador.
 
-> 📄 **Documentación completa de sprints:** [[Épica HOME Page — Historias de Usuario](https://claude.ai/wiki/Epica-HOME-Page)](../../wiki/Epica-HOME-Page)
+> 📄 > 📄 **Documentación completa de sprints:** [Épica HOME Page — Historias de Usuario](../../wiki/Epica-HOME-Page)
 
 ---
 
