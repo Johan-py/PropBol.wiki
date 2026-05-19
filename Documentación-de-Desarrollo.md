@@ -42,6 +42,10 @@ Contenedores | Docker + Docker Compose
 | 8 | Notificaciones | [Ir a la épica](#epica-notificaciones) |
 | 9 | Comparar Propiedades | [Ir a la épica](#epica-comparar-propiedades) |
 
+<a name="epica-sign-in-sign-up"></a>
+### 1. Sign In / Sign Up
+
+
 <hr>
 <h2>Resumen por épica</h2>
 <h3>1. Sign In / Sign Up</h3>
