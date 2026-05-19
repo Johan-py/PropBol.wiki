@@ -11,7 +11,7 @@
 <li><a href="#4-operaciones-por-sprint" data-href="#4-operaciones-por-sprint" class="internal-link">Operaciones por Sprint</a></li>
 <li><a href="#5-estándares-que-devopscore-debe-hacer-cumplir" data-href="#5-estándares-que-devopscore-debe-hacer-cumplir" class="internal-link">Estándares que DevOpsCore Debe Hacer Cumplir</a></li>
 <li><a href="#6-auditorías-y-seguridad" data-href="#6-auditorías-y-seguridad" class="internal-link">Auditorías y Seguridad</a></li>
-<li><a href="https://github.com/Johan-py/loreRepo" class="external-link" target="_blank" rel="noopener nofollow" aria-label="https://github.com/Johan-py/loreRepo" data-tooltip-position="top">loreRepo — Sistema de Seguimiento y Scoring</a></li>
+<li><a href="#7-loreRepo — Sistema de Seguimiento y Scoring" class="external-link" target="_blank" rel="noopener nofollow" aria-label="https://github.com/Johan-py/loreRepo" data-tooltip-position="top">loreRepo — Sistema de Seguimiento y Scoring</a></li>
 <li><a href="#8-escalamiento-y-comunicación" data-href="#8-escalamiento-y-comunicación" class="internal-link">Escalamiento y Comunicación</a></li>
 <li><a href="#9-onboarding-para-nuevos-integrantes-devopscore" data-href="#9-onboarding-para-nuevos-integrantes-devopscore" class="internal-link">Onboarding para Nuevos Integrantes</a></li>
 <li><a href="#10-glosario" data-href="#10-glosario" class="internal-link">Glosario</a></li>
