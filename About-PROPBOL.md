@@ -1,5 +1,3 @@
-# 🏢 About PROPBOL
-
 Conoce la visión, misión y propósito detrás de PROPBOL.
 
 ---
