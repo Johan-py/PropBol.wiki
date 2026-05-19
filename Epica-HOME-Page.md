@@ -27,7 +27,7 @@
 - [HU-12 — Página de detalle de un blog](#hu-12--página-de-detalle-de-un-blog)
 - [HU-13 — Sistema de comentarios en blogs](#hu-13--sistema-de-comentarios-en-blogs)
 
-### Sprint 3 — En Desarrollo / Ready
+### Sprint 3 — Completado
 - [HU-1 — Sección de Testimonios en Home](#hu-1--sección-de-testimonios-en-home-sprint-3)
 - [HU-2 — Widget de tipo de cambio referencial](#hu-2--widget-de-tipo-de-cambio-referencial)
 - [HU-3 — Sincronización en tiempo real del módulo de blogs](#hu-3--sincronización-en-tiempo-real-del-módulo-de-blogs)
@@ -669,7 +669,7 @@ B -->|"POST"| D["Nuevo comentario"]
 
 ---
 
-# Sprint 3 — En Desarrollo / Ready
+# Sprint 3 — Completado
 
 ---
 
