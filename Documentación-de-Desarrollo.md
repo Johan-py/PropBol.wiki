@@ -33,7 +33,7 @@ Contenedores | Docker + Docker Compose
 | # | Épica | Página |
 |---|---|---|
 | 1 | Sign In / Sign Up | [Ir a la épica](#epica-sign-in-sign-up) |
-| 2 | HOME Page | [Ir a la épica](#epica-home-page) |
+| 2 | HOME Page | [Ir a la épica](../../wiki/NOMBRE-DE-LA-PAGINA) |
 | 3 | Mi Perfil | [Ir a la épica](#epica-mi-perfil) |
 | 4 | Filter and Search | [Ir a la épica](#epica-filter-and-search) |
 | 5 | Mapas | [Ir a la épica](#epica-mapas) |
@@ -44,7 +44,10 @@ Contenedores | Docker + Docker Compose
 
 <a name="epica-sign-in-sign-up"></a>
 ### 1. Sign In / Sign Up
-
+<a name="epica-home-page"></a>
+### 2. HOME Page
+<a name="epica-home-page"></a>
+### 2. HOME Page
 
 <hr>
 <h2>Resumen por épica</h2>
