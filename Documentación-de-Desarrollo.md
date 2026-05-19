@@ -67,9 +67,7 @@ Contenedores | Docker + Docker Compose
 <li>Sincronización de listados en tiempo real mediante WebSockets (socket.io).</li>
 <li>Moderación de contenido con flujo de aprobación por administrador.</li>
 </ul>
-<blockquote>
-<p>📄 <strong>Documentación completa de sprints:</strong> <a href="https://claude.ai/wiki/Epica-HOME-Page">Épica HOME Page — Historias de Usuario</a></p>
-</blockquote>
+
 <hr>
 <h3>3. Mi Perfil</h3>
 <p>Centraliza toda la gestión de la cuenta del usuario: edición de datos personales, cambio de correo con verificación OTP, sesiones activas, ajustes de visualización (tema claro/oscuro, accesibilidad por tipo de daltonismo), zonas geográficas personalizadas, historial de propiedades vistas, favoritos, comparaciones guardadas y preferencias de telemetría.</p>
