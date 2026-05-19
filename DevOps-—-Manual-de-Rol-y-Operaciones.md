@@ -1,19 +1,19 @@
-<html><head></head><body><h1>DevOps — Manual de Rol y Operaciones</h1>
+<html><head></head><body>
 <blockquote>
-<p><strong>Guía para Equipos DevOpsCore en Talleres de Ingeniería de Software</strong>
-Versión 1.0 | Basado en piloto exitoso — Sprint 1 &amp; Sprint 2
-<em>Clasificación: Uso interno del equipo DevOpsCore</em></p>
+<p><strong>Guía para Equipos DevOps en Talleres de Ingeniería de Software</strong>
+Versión 1.0 | Basado en piloto exitoso — Sprint 1 &amp; Sprint 2 &amp; Sprint 3
+<em>Clasificación: Uso interno del equipo DevOps</em></p>
 </blockquote>
 <hr>
 <h2>Tabla de Contenidos</h2>
 <ol>
 <li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#1-prop%C3%B3sito-y-filosof%C3%ADa-del-equipo-devopscore">Propósito y Filosofía</a></li>
 <li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#2-contexto-del-piloto-y-resultados">Contexto del Piloto y Resultados</a></li>
-<li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#3-estructura-del-equipo-devopscore">Estructura del Equipo DevOpsCore</a></li>
+<li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#3-estructura-del-equipo-devopscore">Estructura del Equipo DevOps</a></li>
 <li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#4-operaciones-por-sprint">Operaciones por Sprint</a></li>
-<li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#5-est%C3%A1ndares-que-devopscore-debe-hacer-cumplir">Estándares que DevOpsCore Debe Hacer Cumplir</a></li>
+<li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#5-est%C3%A1ndares-que-devopscore-debe-hacer-cumplir">Estándares que DevOps Debe Hacer Cumplir</a></li>
 <li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#6-auditor%C3%ADas-y-seguridad">Auditorías y Seguridad</a></li>
-<li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#7-lorerepo--sistema-de-seguimiento-y-scoring">loreRepo — Sistema de Seguimiento y Scoring</a></li>
+<li><a href="https://github.com/Johan-py/loreRepo">loreRepo — Sistema de Seguimiento y Scoring</a></li>
 <li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#8-escalamiento-y-comunicaci%C3%B3n">Escalamiento y Comunicación</a></li>
 <li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#9-onboarding-para-nuevos-integrantes-devopscore">Onboarding para Nuevos Integrantes</a></li>
 <li><a href="https://claude.ai/chat/d1c5bb77-6405-4505-a40d-9fd4b77994bf#10-glosario">Glosario</a></li>
