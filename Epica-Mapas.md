@@ -5,11 +5,8 @@
 | **Ruta**           | **Componente Página**                  | **Descripción**                           |
 | ------------------ | -------------------------------------- | ----------------------------------------- |
 | /busqueda_mapa     | busqueda_mapa/page.tsx                 | Vista principal de mapa                   |
-| ---                | ---                                    | ---                                       |
 | /profile/mis-zonas | profile/mis-zonas/page.tsx             | Gestión de zonas (relacionado)            |
-| ---                | ---                                    | ---                                       |
 | /detalle-propiedad | /detalle-propiedad/MapaInteractivo.tsx | Vista del inmueble ofertado (relacionado) |
-| ---                | ---                                    | ---                                       |
 
 #### **2.9.2. Componentes Clave**
 
