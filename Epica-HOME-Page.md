@@ -1,5 +1,3 @@
-# Épica: HOME Page — Documentación Técnica
-
 > Plataforma Inmobiliaria PropBol | Equipo: ByteMafia
 
 ---
