@@ -5,8 +5,11 @@
 | **Ruta**           | **Componente Página**                  | **Descripción**                           |
 | ------------------ | -------------------------------------- | ----------------------------------------- |
 | /busqueda_mapa     | busqueda_mapa/page.tsx                 | Vista principal de mapa                   |
+| ---                | ---                                    | ---                                       |
 | /profile/mis-zonas | profile/mis-zonas/page.tsx             | Gestión de zonas (relacionado)            |
+| ---                | ---                                    | ---                                       |
 | /detalle-propiedad | /detalle-propiedad/MapaInteractivo.tsx | Vista del inmueble ofertado (relacionado) |
+| ---                | ---                                    | ---                                       |
 
 #### **2.9.2. Componentes Clave**
 
@@ -119,6 +122,42 @@ inmueble Inmueble @relation(fields: \[inmuebleId\], references: \[id\], onDelete
 
 }
 
+Ejemplo de uso: Un propietario quiere vender su casa pero no desea que el público sepa exactamente cuál es por motivos de seguridad.
+
+Cuando el vendedor registra la propiedad, el sistema guarda las coordenadas exactas para uso interno (por ejemplo, para validaciones o cálculos de distancia), pero genera un polígono a su alrededor y lo guarda en verticesDifuminado.
+
+{
+
+"id": 1024,
+
+"inmuebleId": 505,
+
+"latitud": -17.3895000,
+
+"longitud": -66.1568000,
+
+"verticesDifuminado": {
+
+"type": "Polygon",
+
+"coordinates": \[\[
+
+\[-66.1575, -17.3890\],
+
+\[-66.1560, -17.3890\],
+
+\[-66.1560, -17.3905\],
+
+\[-66.1575, -17.3905\],
+
+\[-66.1575, -17.3890\]
+
+\]\]
+
+}
+
+}
+
 **Lógica de Renderizado:** Si verticesDifuminado contiene un objeto GeoJSON válido, el frontend debe ignorar los campos latitud y longitud (para propósitos visuales) y trazar un polígono opaco que represente el área aproximada del inmueble.
 
 ##### **2.9.3.2. Modelo zona_usuario (Persistencia de polígonos**)
@@ -140,6 +179,42 @@ area Decimal? @db.Decimal(12, 4)
 usuarioId Int
 
 usuario Usuario @relation(fields: \[usuarioId\], references: \[id\], onDelete: Cascade)
+
+}
+
+Ejemplo de uso: Un usuario o visitor está buscando propiedades exclusivamente dentro de un polígono que dibujó alrededor de su lugar de trabajo.
+
+El comprador utiliza las herramientas de dibujo del mapa en el frontend para trazar un área personalizada. El sistema guarda esta información para que el usuario reciba notificaciones o filtre sus búsquedas rápidamente.
+
+{
+
+"id": 42,
+
+"usuarioId": 890,
+
+"nombre": "Cerca de la Blanco Galindo",
+
+"area": 2.5400,
+
+"geometria": {
+
+"type": "Polygon",
+
+"coordinates": \[\[
+
+\[-66.1600, -17.3800\],
+
+\[-66.1500, -17.3800\],
+
+\[-66.1500, -17.3950\],
+
+\[-66.1600, -17.3950\],
+
+\[-66.1600, -17.3800\]
+
+\]\]
+
+}
 
 }
 
@@ -167,10 +242,45 @@ usuario Usuario @relation(fields: \[usuarioId\], references: \[id\], onDelete: C
 - Puede gestionar zonas personalizadas en /profile/mis-zonas.
 - Puede seleccionar ubicación en mapa con MapaPinSelector (en registro de propiedad).
 
-#### **2.9.6. Estados y UX**
+#### **2.9.6. Estados, UX, y feats**
 
 - **Carga de mapa:** Placeholder hasta que el SDK cargue.
 
 - **Sin propiedades:** EmptyState en panel lateral.
 
 - **Clustering:** Agrupación de marcadores en zoom lejano.
+
+### Navegación y Gestos Avanzados (Mobile & Desktop)
+
+- Prevención de Scroll accidental: Implementación de leaflet-gesture-handling para requerir dos dedos al mover el mapa en dispositivos móviles.
+- Zoom de un dedo (One-Finger Zoom): Doble toque manteniendo presionado el segundo toque para hacer zoom in/out deslizando hacia arriba o abajo.
+- Zoom de dos dedos: Tocar con dos dedos simultáneamente para alejar el zoom de forma rápida.
+- Fly-to Inteligente: Animación automática de vuelo de cámara al seleccionar una propiedad remota, un área de búsqueda o la ubicación actual.
+
+### Visualización de Propiedades y Marcadores (MapView)
+
+- Pines Dinámicos por Categoría: Íconos con formas de gota geométrica y colores/halos específicos según el tipo de inmueble (casa, departamento, terreno, oficina, etc.).
+- Popups Ricos: Al tocar un pin se despliega el título, el precio formateado (USD o BOB con su respectivo color) y el tipo de inmueble.
+- Clustering (Agrupamiento): Uso de MarkerClusterGroup para agrupar pines cercanos visualmente y mejorar el rendimiento.
+- Marcador de Origen y Radio: Muestra el punto central de una búsqueda junto con un círculo punteado que indica un radio de 1km a la redonda.
+- Marcador GPS: Pin dedicado para mostrar la ubicación actual del usuario.
+
+### Zonas y Capas (ZonasOverlay)
+
+- Polígonos de Zonas: Renderizado de áreas (zonas predefinidas o personalizadas) con colores, bordes y opacidades que cambian según el estado (hover, seleccionado o inactivo).
+- Etiquetas Dinámicas Inteligentes: \* Cálculo algorítmico del centroide o punto óptimo del polígono para ubicar la etiqueta.
+  - Redimensionamiento automático de la fuente, altura y ancho (word-wrap) en base al nivel de zoom actual.
+  - Ocultamiento automático de textos si el zoom es demasiado lejano (zoom < 13).
+
+### Herramientas de Dibujo y Edición (MapaPinSelector y MapView)
+
+- Modo Dibujo / Difuminado: Permite a los usuarios dibujar sus propios polígonos haciendo clic en el mapa.
+- Límites y Auto-inserción: Limita los polígonos a un máximo de 10 vértices. Al hacer clic en un borde, el algoritmo calcula el segmento más cercano para insertar inteligentemente un nuevo vértice sin cruzar las líneas.
+- Modo de Edición: Vértices transformados en controles arrastrables (draggable) para modificar áreas ya dibujadas.
+- Modo Pin de Precisión: Permite soltar un único pin arrastrable para definir una ubicación exacta.
+
+### Puntos de Interés - POIs (MapaInteractivo y MapaPinSelector)
+
+- Marcadores POI de Solo Lectura: Íconos personalizados grises para resaltar puntos de referencia alrededor de una propiedad principal (mostrada con un pin naranja distintivo).
+- POIs Editables: En el modo de selección, los pines de puntos de interés se pueden arrastrar. Incluyen un Tooltip nativo con un input de texto para nombrar el punto directamente sobre el mapa.
+- Estilos Adaptables (Dark Mode): Controles nativos (como el zoom) configurados para soportar paletas de colores oscuras.
