@@ -7,7 +7,7 @@
 | /busqueda_mapa     | busqueda_mapa/page.tsx                 | Vista principal de mapa                   |
 | /profile/mis-zonas | profile/mis-zonas/page.tsx             | Gestión de zonas (relacionado)            |
 | /detalle-propiedad | /detalle-propiedad/MapaInteractivo.tsx | Vista del inmueble ofertado (relacionado) |
-| /components        | frontend/src/components/MapaPinSelector.tsx | Vista del inmueble ofertado (relacionado) |
+| /components        | frontend/src/components/MapaPinSelector.tsx | Vista del mapa para colocar un inmueble |
 
 #### **2.9.2. Componentes Clave**
 
