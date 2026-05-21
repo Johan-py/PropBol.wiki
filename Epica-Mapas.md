@@ -2,14 +2,12 @@
 
 #### **2.9.1. Rutas**
 
-| **Ruta** | **Componente Página** | **Descripción** |
-| --- | --- | --- |
-| /busqueda_mapa | busqueda_mapa/page.tsx | Vista principal de mapa |
-| --- | --- | --- |
-| /profile/mis-zonas | profile/mis-zonas/page.tsx | Gestión de zonas (relacionado) |
-| --- | --- | --- |
+| **Ruta**           | **Componente Página**                  | **Descripción**                           |
+| ------------------ | -------------------------------------- | ----------------------------------------- |
+| /busqueda_mapa     | busqueda_mapa/page.tsx                 | Vista principal de mapa                   |
+| /profile/mis-zonas | profile/mis-zonas/page.tsx             | Gestión de zonas (relacionado)            |
 | /detalle-propiedad | /detalle-propiedad/MapaInteractivo.tsx | Vista del inmueble ofertado (relacionado) |
-| --- | --- | --- |
+| /components        | frontend/src/components/MapaPinSelector.tsx | Vista del mapa para colocar un inmueble |
 
 #### **2.9.2. Componentes Clave**
 
@@ -38,43 +36,41 @@
 
 **Archivos en busqueda_mapa/:**
 
-- MapView.tsx — Componente principal del mapa (renderiza el mapa con marcadores).  
-    
-- page.tsx — Página que integra mapa + barra lateral de resultados.  
-    
+- MapView.tsx - Componente principal del mapa (renderiza el mapa con marcadores).
+
+- page.tsx - Página que integra mapa + barra lateral de resultados.
 
 **Componentes en components/map/:**
 
 - MapaPinSelector.tsx: Contiene la lógica de selección de coordenadas.
 - ZonasOverlay.tsx: Capa encargada de superponer los polígonos dibujados activos y las áreas de verticesDifuminado.
-- MisZonasSidebar.tsx: Panel lateral para gestionar (guardar/cargar) los polígonos en zona_usuario.  
-    
+- MisZonasSidebar.tsx: Panel lateral para gestionar (guardar/cargar) los polígonos en zona_usuario.
 
 **Componentes de soporte:**
 
-- ClusterSidebar/ — Sidebar para clusters de marcadores agrupados.  
-    
-- MapaPinSelector.tsx — Selector de ubicación en mapa (para registro de propiedad).  
-    
-- GpsPin.ts — Recurso SVG.  
-    
-- ZoomControls.tsx — Controles de zoom personalizados.
+- ClusterSidebar/ - Sidebar para clusters de marcadores agrupados.
+
+- MapaPinSelector.tsx - Selector de ubicación en mapa (para registro de propiedad).
+
+- GpsPin.ts - Recurso SVG.
+
+- ZoomControls.tsx - Controles de zoom personalizados.
 
 **Componentes de galería (vista mapa+lista):**
 
-- galeria/MapaListadoPaginacion.tsx — Paginación en vista combinada.  
-    
-- galeria/HeaderPanel.tsx — Panel superior.  
-    
-- galeria/PropertyRow.tsx — Fila de propiedad en lista lateral.  
-    
-- galeria/ActionButton.tsx — Botones de acción.  
-    
-- galeria/ContactButton.tsx — Botón de contacto.  
-    
-- galeria/ComoLlegarButton.tsx — Botón "Cómo llegar".  
-    
-- galeria/EmptyState.tsx — Estado vacío.
+- galeria/MapaListadoPaginacion.tsx - Paginación en vista combinada.
+
+- galeria/HeaderPanel.tsx - Panel superior.
+
+- galeria/PropertyRow.tsx - Fila de propiedad en lista lateral.
+
+- galeria/ActionButton.tsx - Botones de acción.
+
+- galeria/ContactButton.tsx - Botón de contacto.
+
+- galeria/ComoLlegarButton.tsx - Botón "Cómo llegar".
+
+- galeria/EmptyState.tsx - Estado vacío.
 
 **Componentes en components/layout/:**
 
@@ -222,38 +218,35 @@ El comprador utiliza las herramientas de dibujo del mapa en el frontend para tra
 
 #### **2.9.4. Hooks Relacionados**
 
-- useMapRedirect — Redirección desde/hacia mapa.  
-    
-- useZonas — Gestión de zonas personalizadas.  
-    
-- usePopularidad — Datos de popularidad por zona.
+- useMapRedirect - Redirección desde/hacia mapa.
+
+- useZonas - Gestión de zonas personalizadas.
+
+- usePopularidad - Datos de popularidad por zona.
 
 **2.9.4.1. Hooks de Estado:**
 
 - - frontend/src/hooks/useZonas.ts: Gestiona el ciclo de vida, fetch y estado local de las zonas.
-    - frontend/src/hooks/useFiltrosGeograficos.ts: Intercepta el polígono activo y muta los parámetros de búsqueda globales.  
-        
+    - frontend/src/hooks/useFiltrosGeograficos.ts: Intercepta el polígono activo y muta los parámetros de búsqueda globales.
 
 #### **2.9.5. Flujo de Interacción**
 
-1.  Usuario accede a /busqueda_mapa o cambia a vista mapa desde búsqueda.  
-    
-2.  Mapa muestra marcadores de propiedades (con clustering en ClusterSidebar).  
-    
-3.  Panel lateral muestra lista sincronizada con la vista del mapa.  
-    
-4.  Puede gestionar zonas personalizadas en /profile/mis-zonas.
-5.  Puede seleccionar ubicación en mapa con MapaPinSelector (en registro de propiedad).  
-    
+- Usuario accede a /busqueda_mapa o cambia a vista mapa desde búsqueda.
+
+- Mapa muestra marcadores de propiedades (con clustering en ClusterSidebar).
+
+- Panel lateral muestra lista sincronizada con la vista del mapa.
+
+- Puede gestionar zonas personalizadas en /profile/mis-zonas.
+- Puede seleccionar ubicación en mapa con MapaPinSelector (en registro de propiedad).
 
 #### **2.9.6. Estados, UX, y feats**
 
-- **Carga de mapa:** Placeholder hasta que el SDK cargue.  
-    
-- **Sin propiedades:** EmptyState en panel lateral.  
-    
-- **Clustering:** Agrupación de marcadores en zoom lejano.  
-    
+- **Carga de mapa:** Placeholder hasta que el SDK cargue.
+
+- **Sin propiedades:** EmptyState en panel lateral.
+
+- **Clustering:** Agrupación de marcadores en zoom lejano.
 
 ### Navegación y Gestos Avanzados (Mobile & Desktop)
 
@@ -274,8 +267,8 @@ El comprador utiliza las herramientas de dibujo del mapa en el frontend para tra
 
 - Polígonos de Zonas: Renderizado de áreas (zonas predefinidas o personalizadas) con colores, bordes y opacidades que cambian según el estado (hover, seleccionado o inactivo).
 - Etiquetas Dinámicas Inteligentes: \* Cálculo algorítmico del centroide o punto óptimo del polígono para ubicar la etiqueta.
-    - Redimensionamiento automático de la fuente, altura y ancho (word-wrap) en base al nivel de zoom actual.
-    - Ocultamiento automático de textos si el zoom es demasiado lejano (zoom < 13).
+  - Redimensionamiento automático de la fuente, altura y ancho (word-wrap) en base al nivel de zoom actual.
+  - Ocultamiento automático de textos si el zoom es demasiado lejano (zoom < 13).
 
 ### Herramientas de Dibujo y Edición (MapaPinSelector y MapView)
 
