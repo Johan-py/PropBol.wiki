@@ -33,11 +33,11 @@ El flujo inicia desde el **Home** o **Header global** y continúa con:
 
 - Validación de sesión.
 - Validación del límite de publicaciones gratuitas.
-- Registro de datos obligatorios.
+- Registro de datos obligatorios del inmueble.
 - Registro de ubicación.
-- Carga multimedia.
-- Parámetros personalizados.
-- Resumen final.
+- Carga de contenido multimedia.
+- Registro de parámetros personalizados.
+- Visualización del resumen final.
 - Confirmación de la publicación.
 
 Esta funcionalidad es importante porque conecta dos necesidades principales del sistema:
@@ -49,17 +49,26 @@ La EPIC también incluye la administración posterior de la publicación desde *
 
 - Editar publicaciones.
 - Eliminar publicaciones.
-- Actualizar multimedia.
+- Actualizar contenido multimedia.
 - Revisar estadísticas de vistas y compartidos.
 - Publicitar una propiedad.
+- Agregar parámetros adicionales.
 
-Además, contempla el detalle público con imágenes, mapa, descripción, contacto y características adicionales.
+Además, contempla el detalle público de la propiedad, mostrando:
+
+- Imágenes.
+- Mapa.
+- Descripción.
+- Contacto.
+- Características adicionales.
+- Contadores de vistas.
+- Contadores de compartidos.
 
 ---
 
 # 2. Arquitectura del Módulo Frontend
 
-El frontend se encarga de mostrar las pantallas, formularios, tarjetas, modales y servicios que permiten al usuario interactuar con todo el ciclo de vida de una publicación inmobiliaria.
+El frontend se encarga de mostrar las pantallas, formularios, tarjetas, modales, validaciones y servicios que permiten al usuario interactuar con todo el ciclo de vida de una publicación inmobiliaria.
 
 ---
 
@@ -67,17 +76,23 @@ El frontend se encarga de mostrar las pantallas, formularios, tarjetas, modales 
 
 | Ruta / Carpeta | Función dentro de la EPIC |
 |---|---|
-| `frontend/src/app/registro-inmueble/page.tsx` | Pantalla principal donde el usuario inicia y completa el registro de una propiedad. |
+| `frontend/src/app/registro-inmueble/page.tsx` | Pantalla principal donde el usuario inicia, llena, valida y guarda los datos del inmueble. Incluye validaciones relacionadas con el límite gratuito de publicaciones. |
 | `frontend/src/app/resumen-final/page.tsx` | Página que recibe el ID de la publicación y renderiza el resumen final antes de confirmar. |
-| `frontend/src/app/detalle-propiedad/[id]/page.tsx` | Vista pública del detalle de una propiedad seleccionada desde resultados o filtros. |
+| `frontend/src/app/detalle-propiedad/[id]/page.tsx` | Vista pública del detalle de una propiedad seleccionada desde resultados o filtros. También registra visualizaciones y muestra contadores de vistas y compartidos. |
 | `frontend/src/app/api/estadisticas-zona/route.ts` | Ruta proxy de Next.js que consulta estadísticas por zona y tipo de operación hacia el backend. |
-| `frontend/src/components/publicacion/` | Carpeta de componentes relacionados con gestión, confirmación, eliminación, publicidad y estados de publicación. |
-| `frontend/src/components/contenido-multimedia/` | Carpeta de componentes para agregar fotos y videos durante el flujo. |
+| `frontend/src/app/estadisticas-zona/page.tsx` | Vista principal del dashboard donde el usuario interactúa con filtros y visualiza gráficos estadísticos. |
+| `frontend/src/app/propiedades/parametros/page.tsx` | Vista principal para agregar, editar y guardar parámetros personalizados. |
+| `frontend/src/app/contenido-multimedia/page.tsx` | Pantalla desde donde el usuario continúa el flujo de publicación y puede acceder a la gestión de parámetros personalizados. |
+| `frontend/src/app/video-publicacion/page.tsx` | Pantalla relacionada con el video tutorial que explica cómo publicar correctamente una propiedad. |
+| `frontend/src/components/publicacion/` | Carpeta de componentes relacionados con gestión, confirmación, eliminación, publicidad, formularios y estados de publicación. |
+| `frontend/src/components/contenido-multimedia/` | Carpeta de componentes para agregar fotos y videos durante el flujo de publicación. |
 | `frontend/src/components/resumen-final/` | Componentes que muestran la revisión final de datos antes de publicar. |
 | `frontend/src/components/detalle-propiedad/` | Componentes visuales para la página de detalle pública. |
 | `frontend/src/components/extras-propiedad/` | Componentes para mostrar extras, tags o características adicionales. |
-| `frontend/src/services/publicaciones.service.ts` | Servicio para consumir endpoints principales de publicaciones. |
-| `frontend/src/services/publicacion.service.ts` | Servicio para acciones de publicaciones, estadísticas y publicidad. |
+| `frontend/src/services/publicacion.service.ts` | Servicio principal frontend para consumir endpoints de publicaciones, estadísticas, publicidad y validación de límites. |
+| `frontend/src/services/estadisticas-publicacion.service.ts` | Servicio encargado de registrar vistas, compartidos y obtener estadísticas de publicaciones. |
+| `frontend/src/types/publicacion.ts` | Define interfaces y tipado estricto de TypeScript para mantener consistencia en los datos de publicación. |
+| `frontend/src/lib/publicarValidator.ts` | Contiene reglas estrictas de validación para los campos del formulario de publicación. |
 
 ---
 
@@ -85,9 +100,15 @@ El frontend se encarga de mostrar las pantallas, formularios, tarjetas, modales 
 
 | Componente / Carpeta | Función |
 |---|---|
-| `PublicacionCard.tsx` | Muestra una publicación en formato tarjeta, incluyendo datos generales, acciones y estadísticas cuando corresponde. |
+| `frontend/src/app/registro-inmueble/page.tsx` | Permite registrar un inmueble, validar sus datos y guardar la publicación en el sistema. |
+| `frontend/src/components/ui/HeaderPropio.tsx` | Muestra el encabezado con logo, inicio, notificaciones y acceso a la cuenta del usuario. |
+| `frontend/src/components/layout/Navbar.tsx` | Barra de navegación global actualizada para gestionar el acceso a la publicación de inmuebles. |
+| `frontend/src/components/layout/NavLinks.tsx` | Maneja enlaces de navegación, incluyendo accesos relacionados con publicación. |
+| `frontend/src/components/layout/auth/formularioSignIn.tsx` | Componente de autenticación utilizado para validar sesión antes de permitir publicar. |
+| `frontend/src/components/publicacion/` | Encapsula componentes relacionados con la gestión visual del formulario y flujo de publicación. |
+| `PublicacionCard.tsx` | Muestra una publicación en formato tarjeta, incluyendo datos generales, acciones, estadísticas y opción para agregar otros parámetros. |
 | `PublicarModal.tsx` | Modal usado para confirmar o iniciar el proceso de publicación. |
-| `ConfirmDeleteModal.tsx` | Modal de confirmación antes de eliminar una publicación. |
+| `ConfirmDeleteModal.tsx` | Modal de confirmación antes de eliminar una publicación o ejecutar acciones delicadas. |
 | `DeleteSuccessModal.tsx` | Modal de éxito al completar la eliminación lógica. |
 | `DeleteErrorModal.tsx` | Modal de error cuando no se puede eliminar una publicación. |
 | `EditarMultimediaModal.tsx` | Permite actualizar imágenes o videos asociados a una publicación existente. |
@@ -98,7 +119,15 @@ El frontend se encarga de mostrar las pantallas, formularios, tarjetas, modales 
 | `SuccessModal.tsx` | Muestra confirmaciones exitosas dentro del flujo. |
 | `FotosSection.tsx` | Sección para agregar y visualizar imágenes del inmueble. |
 | `VideosSection.tsx` | Sección para registrar o mostrar enlaces de video. |
-| `PlanModal.tsx` | Modal que puede redirigir a planes o pagos cuando se supera el límite gratuito. |
+| `frontend/src/components/ui/PlanModal.tsx` | Modal que puede redirigir a planes o pagos cuando se supera el límite gratuito de publicaciones. |
+| `frontend/src/components/Modal.tsx` | Componente UI genérico utilizado para confirmaciones dentro del flujo de publicación. |
+| `contenido-multimedia/page.tsx` | Pantalla desde donde el usuario continúa el flujo y puede acceder a parámetros personalizados. |
+| `propiedades/parametros/page.tsx` | Vista principal para agregar, editar y guardar parámetros personalizados. |
+| `extras-propiedad/ExtrasPropiedad.tsx` | Componente visual del formulario donde se administran parámetros personalizados. |
+| `ParametrosPersonalizados.tsx` | Componente relacionado con parámetros extra de una publicación. |
+| `detalle-propiedad/[id]/page.tsx` | Registra una visualización cuando el usuario ingresa al detalle de una propiedad. |
+| `components/detalle-propiedad/CompartirPublicacion.tsx` | Registra un compartido cuando el usuario usa las opciones de compartir publicación. |
+| `components/PropertyCard.tsx` | Muestra contadores de vistas y compartidos en cada tarjeta de propiedad. |
 | `GaleriaPropiedad.tsx` | Muestra la galería de imágenes en el detalle de propiedad. |
 | `ResumenPropiedad.tsx` | Muestra datos principales como precio, título, operación y ubicación. |
 | `DescripcionPropiedad.tsx` | Muestra la descripción del inmueble de forma legible. |
@@ -109,6 +138,11 @@ El frontend se encarga de mostrar las pantallas, formularios, tarjetas, modales 
 | `CompartirPublicacion.tsx` | Permite compartir una propiedad y registrar el evento de compartido. |
 | `ExtrasPropiedad.tsx / TagsPropiedad.tsx` | Muestra parámetros, extras o características adicionales de la propiedad. |
 | `ResumenPanel.tsx` | Componente principal que renderiza el resumen final antes de confirmar. |
+| `frontend/src/app/estadisticas-zona/components/MapaSeleccionZona.tsx` | Permite visualizar la ubicación en mapa Leaflet y seleccionar áreas interactivas. |
+| `frontend/src/app/estadisticas-zona/components/FiltrosEstadisticas.tsx` | Gestiona estados de selección del usuario para zona y tipo de operación. |
+| `frontend/src/app/estadisticas-zona/components/DashboardResultados.tsx` | Contenedor principal que orquesta la información estadística y la distribuye a los gráficos. |
+| `frontend/src/app/estadisticas-zona/components/GraficoDistribucion.tsx` | Renderiza distribución de datos interactiva según la zona seleccionada. |
+| `frontend/src/app/estadisticas-zona/components/GraficoEvolucion.tsx` | Muestra métricas históricas mediante líneas de tendencia para análisis inmobiliario. |
 
 ---
 
@@ -119,18 +153,20 @@ El flujo principal inicia desde el **Header Global** o **Home**. Desde ahí el u
 ### Resumen del flujo
 
 - El usuario autenticado puede publicar y gestionar inmuebles.
-- El visitante puede buscar y revisar detalles.
+- El visitante puede buscar propiedades y revisar detalles públicos.
 - Las acciones privadas requieren sesión activa.
 
 ### Acciones que requieren sesión activa
 
 - Publicar.
-- Editar.
-- Eliminar.
+- Editar publicación.
+- Eliminar publicación.
 - Confirmar publicación.
-- Publicitar.
-- Modificar parámetros.
+- Publicitar propiedad.
+- Modificar parámetros personalizados.
 - Acceder a Mis publicaciones.
+- Registrar compartidos autenticados.
+- Consultar propiedades vistas del usuario.
 
 ---
 
@@ -152,6 +188,8 @@ El flujo principal inicia desde el **Header Global** o **Home**. Desde ahí el u
 | Detalle público | Muestra imágenes, descripción, mapa, contacto, parámetros y estadísticas visibles. |
 | Error de conexión o servidor | Se muestra mensaje de error sin perder los datos ingresados. |
 | Tutorial pendiente | Se muestra el tutorial de publicación si el usuario aún no lo confirmó. |
+| Estadísticas disponibles | Se muestran visualizaciones y compartidos en tarjetas o detalles según corresponda. |
+| Estadísticas sin registros | Se muestran contadores en `0` para evitar valores vacíos o inconsistentes. |
 
 ---
 
@@ -170,6 +208,8 @@ El flujo principal inicia desde el **Header Global** o **Home**. Desde ahí el u
 | `confirmarPublicidad(publicacionId, paymentIntentId, planId)` | Confirma el pago o activación de publicidad. |
 | `cancelarPublicidad(publicacionId)` | Cancela una publicidad activa. |
 | `obtenerEstadoPublicidad(publicacionId)` | Consulta si una publicación tiene publicidad activa o estado asociado. |
+| `registrarVista(publicacionId)` | Registra una visualización cuando el usuario ingresa al detalle de una publicación. |
+| `registrarCompartido(publicacionId)` | Registra un compartido cuando el usuario usa la opción de compartir. |
 | `API /estadisticas-zona` | Ruta frontend que valida `zonaId` y `tipoOperacion` antes de consultar el backend. |
 
 ---
@@ -180,13 +220,14 @@ El backend se encarga de validar, proteger, registrar, consultar y actualizar la
 
 La EPIC se divide en módulos especializados para:
 
-- Registro.
+- Registro de publicación.
 - Publicaciones.
 - Multimedia.
-- Parámetros.
+- Parámetros personalizados.
 - Estadísticas.
-- Tutorial.
+- Tutorial de publicación.
 - Publicidad.
+- Perfil relacionado con publicaciones.
 
 ---
 
@@ -200,8 +241,11 @@ La EPIC se divide en módulos especializados para:
 | `backend/src/modules/parametros-publicacion/` | Gestiona parámetros personalizados y su relación con publicaciones. |
 | `backend/src/modules/estadisticas-publicacion/` | Registra vistas, compartidos y consultas estadísticas. |
 | `backend/src/modules/tutorial-publicacion/` | Maneja el contenido del tutorial y el estado de confirmación por usuario. |
+| `backend/src/controllers/publicacionesController.ts` | Controlador encargado de gestionar solicitudes de publicación y validar si el usuario alcanzó el límite gratuito. |
+| `backend/src/modules/publicaciones/publicaciones.repository.ts` | Capa de acceso a datos para consultar publicaciones y cantidad de propiedades publicadas por el usuario. |
 | `backend/src/middleware/auth.middleware.ts` | Protege rutas que requieren usuario autenticado. |
 | `backend/src/middleware/optional-auth.middleware.ts` | Permite identificar usuarios con token válido, pero deja pasar visitantes sin sesión para registrar vistas. |
+| `backend/tsconfig.json` | Archivo de configuración del backend relacionado con reglas de tipado y rutas del módulo. |
 
 ---
 
@@ -223,6 +267,7 @@ La EPIC se divide en módulos especializados para:
 | Registrar estadísticas | Registra visualizaciones y compartidos de publicaciones o inmuebles. |
 | Gestionar publicidad | Inicia, confirma, cancela y consulta publicidad de propiedades. |
 | Gestionar tutorial | Consulta y confirma si el usuario ya vio el tutorial de publicación. |
+| Validar permisos | Verifica que solo el propietario pueda editar, eliminar o modificar una publicación. |
 
 ---
 
@@ -240,6 +285,8 @@ La EPIC se divide en módulos especializados para:
 | Parámetro duplicado | No se debe crear un parámetro personalizado si ya existe. |
 | Resumen final | Debe mostrar información en solo lectura y conservar datos si el usuario vuelve. |
 | Estadísticas en cero | Si no existen vistas o compartidos, el frontend debe mostrar `0`. |
+| Validación de zona | Para estadísticas por zona, se debe validar `zonaId` y `tipoOperacion` antes de consultar. |
+| Publicidad | El flujo debe manejar estados de inicio, confirmación, cancelación y consulta. |
 
 ---
 
@@ -374,7 +421,7 @@ interface CrearPublicacionPayload {
   zona?: string;
   verticesDifuminado?: unknown;
 }
-```
+````
 
 ### Editar publicación
 
@@ -413,19 +460,20 @@ FormData {
 
 ## 5.2. Outputs Principales
 
-| Acción | Resultado esperado |
-|---|---|
-| Crear publicación | Se crea inmueble, publicación y ubicación. |
-| Confirmar publicación | La publicación queda disponible en la plataforma. |
-| Editar publicación | Los datos modificados se actualizan y se reflejan en Mis publicaciones. |
-| Eliminar publicación | La publicación cambia de estado y deja de mostrarse públicamente. |
-| Subir multimedia | Se registran imágenes o videos asociados a la publicación. |
-| Crear parámetros | Se registra un nuevo parámetro personalizado. |
-| Actualizar parámetros | Se asocian parámetros a una publicación. |
-| Registrar vista | Aumenta el contador de visualizaciones. |
-| Registrar compartido | Aumenta el contador de compartidos. |
-| Confirmar tutorial | El tutorial ya no se muestra nuevamente al usuario. |
-| Publicitar propiedad | La publicación entra a un flujo de promoción o publicidad. |
+| Acción                 | Resultado esperado                                                             |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| Crear publicación      | Se crea inmueble, publicación y ubicación.                                     |
+| Confirmar publicación  | La publicación queda disponible en la plataforma.                              |
+| Editar publicación     | Los datos modificados se actualizan y se reflejan en Mis publicaciones.        |
+| Eliminar publicación   | La publicación cambia de estado y deja de mostrarse públicamente.              |
+| Subir multimedia       | Se registran imágenes o videos asociados a la publicación.                     |
+| Crear parámetros       | Se registra un nuevo parámetro personalizado.                                  |
+| Actualizar parámetros  | Se asocian parámetros a una publicación.                                       |
+| Registrar vista        | Aumenta el contador de visualizaciones.                                        |
+| Registrar compartido   | Aumenta el contador de compartidos.                                            |
+| Confirmar tutorial     | El tutorial ya no se muestra nuevamente al usuario.                            |
+| Publicitar propiedad   | La publicación entra a un flujo de promoción o publicidad.                     |
+| Consultar estadísticas | El sistema devuelve vistas, compartidos o métricas públicas según corresponda. |
 
 ---
 
@@ -437,51 +485,54 @@ Actualmente no se identificó una carpeta específica de pruebas automatizadas p
 
 ## 6.1. Tests Automatizados
 
-| Campo | Detalle |
-|---|---|
-| Ubicación de tests | No identificado actualmente. |
-| Estado | Pendiente / validación manual. |
-| Recomendación | Crear pruebas para validación de límites, permisos, formularios, estadísticas, multimedia y parámetros. |
+| Campo              | Detalle                                                                                                                       |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Ubicación de tests | No identificado actualmente.                                                                                                  |
+| Estado             | Pendiente / validación manual.                                                                                                |
+| Recomendación      | Crear pruebas para validación de límites, permisos, formularios, estadísticas, multimedia, parámetros, tutorial y publicidad. |
 
 ---
 
 ## 6.2. Validación Manual Obligatoria
 
-| Caso | Pasos | Resultado esperado |
-|---|---|---|
-| Usuario no autenticado intenta publicar | Ir al Home y hacer clic en **Publicar propiedad**. | El sistema redirige a Login / Registro. |
-| Usuario autenticado publica | Iniciar sesión y hacer clic en **Publicar propiedad**. | Se abre el formulario de publicación. |
-| Usuario supera límite gratuito | Intentar publicar teniendo el límite alcanzado. | Se muestra modal de límite y opción de planes/pagos. |
-| Campos obligatorios vacíos | Dejar campos requeridos vacíos y continuar. | El sistema muestra errores y bloquea el avance. |
-| Publicación completa | Completar datos, ubicación, multimedia, parámetros y resumen. | La publicación se crea correctamente. |
-| Editar publicación | Ir a **Mis publicaciones** y editar una publicación propia. | Los cambios se guardan correctamente. |
-| Eliminar publicación | Eliminar una publicación propia desde **Mis publicaciones**. | Se realiza eliminación lógica y deja de mostrarse. |
-| Ver detalle | Abrir una propiedad desde resultados. | Se muestra detalle con imágenes, mapa, descripción, parámetros y contacto. |
-| Registrar vista | Ingresar al detalle de una propiedad. | Aumenta el contador de visualizaciones. |
-| Compartir propiedad | Hacer clic en compartir. | Aumenta el contador de compartidos. |
-| Subir multimedia | Agregar imágenes PNG/JPG/JPEG. | Las imágenes se suben y quedan asociadas. |
-| Parámetros personalizados | Crear o seleccionar parámetros. | Los parámetros se asocian a la publicación. |
-| Tutorial | Ingresar al flujo con tutorial no confirmado. | El sistema muestra el tutorial y luego permite confirmarlo. |
-| Publicitar propiedad | Iniciar publicidad desde **Mis publicaciones**. | Se inicia o confirma el proceso de publicidad. |
+| Caso                                    | Pasos                                                         | Resultado esperado                                                         |
+| --------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Usuario no autenticado intenta publicar | Ir al Home y hacer clic en **Publicar propiedad**.            | El sistema redirige a Login / Registro.                                    |
+| Usuario autenticado publica             | Iniciar sesión y hacer clic en **Publicar propiedad**.        | Se abre el formulario de publicación.                                      |
+| Usuario supera límite gratuito          | Intentar publicar teniendo el límite alcanzado.               | Se muestra modal de límite y opción de planes/pagos.                       |
+| Campos obligatorios vacíos              | Dejar campos requeridos vacíos y continuar.                   | El sistema muestra errores y bloquea el avance.                            |
+| Publicación completa                    | Completar datos, ubicación, multimedia, parámetros y resumen. | La publicación se crea correctamente.                                      |
+| Editar publicación                      | Ir a **Mis publicaciones** y editar una publicación propia.   | Los cambios se guardan correctamente.                                      |
+| Eliminar publicación                    | Eliminar una publicación propia desde **Mis publicaciones**.  | Se realiza eliminación lógica y deja de mostrarse.                         |
+| Ver detalle                             | Abrir una propiedad desde resultados.                         | Se muestra detalle con imágenes, mapa, descripción, parámetros y contacto. |
+| Registrar vista                         | Ingresar al detalle de una propiedad.                         | Aumenta el contador de visualizaciones.                                    |
+| Compartir propiedad                     | Hacer clic en compartir.                                      | Aumenta el contador de compartidos.                                        |
+| Subir multimedia                        | Agregar imágenes PNG/JPG/JPEG.                                | Las imágenes se suben y quedan asociadas.                                  |
+| Parámetros personalizados               | Crear o seleccionar parámetros.                               | Los parámetros se asocian a la publicación.                                |
+| Tutorial                                | Ingresar al flujo con tutorial no confirmado.                 | El sistema muestra el tutorial y luego permite confirmarlo.                |
+| Publicitar propiedad                    | Iniciar publicidad desde **Mis publicaciones**.               | Se inicia o confirma el proceso de publicidad.                             |
+| Estadísticas por zona                   | Seleccionar zona y tipo de operación.                         | El dashboard muestra gráficos y resultados estadísticos.                   |
+| Publicación sin estadísticas            | Abrir una publicación sin vistas ni compartidos.              | El frontend muestra `0` en los contadores.                                 |
 
 ---
 
 # 7. Puntos de Dolor, Deuda Técnica o Gotchas
 
-| Punto de cuidado | Descripción |
-|---|---|
-| Validación del límite gratuito | Debe realizarse antes de entrar al formulario para evitar que el usuario complete datos innecesariamente. |
-| Rutas duplicadas o antiguas | Existen servicios que usan `/api/perfil/usuario/mis-publicaciones` y otros `/api/publicaciones/mias`. Se debe cuidar cuál pantalla usa cada ruta. |
-| `optionalAuth` | No debe cambiarse por `requireAuth` en vistas, porque las visualizaciones deben registrarse también para visitantes. |
-| Multimedia con Cloudinary | Si fallan Cloudinary o sus variables de entorno, puede fallar la subida de imágenes. |
-| Límite de imágenes | Actualmente se permite un máximo de 5 imágenes por carga. Cambiar esto requiere revisar diseño, rendimiento y almacenamiento. |
-| Eliminación lógica | No se debe eliminar físicamente la publicación de la base de datos. Solo debe ocultarse o cambiar de estado. |
-| Permisos de propietario | Editar, eliminar y modificar parámetros debe validar que la publicación pertenezca al usuario autenticado. |
-| Estadísticas en cero | Si no existen registros, el frontend debe mostrar `0` en vistas y compartidos. |
-| Resumen final | Debe ser solo lectura y permitir volver sin perder información. |
-| Consistencia visual | Los modales de editar, eliminar, publicar, error y éxito deben tener estilo uniforme. |
-| Formularios largos | Se debe mantener el estado al retroceder entre pasos para no perder información. |
-| Publicidad | El flujo de publicidad depende de confirmaciones de pago o checkout, por lo que debe manejar errores y cancelaciones. |
-| Estadísticas por zona | Debe validarse que `zonaId` y `tipoOperacion` existan antes de consultar el backend. |
-
----
+| Punto de cuidado               | Descripción                                                                                                                                       |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Validación del límite gratuito | Debe realizarse antes de entrar al formulario para evitar que el usuario complete datos innecesariamente.                                         |
+| Rutas duplicadas o antiguas    | Existen servicios que usan `/api/perfil/usuario/mis-publicaciones` y otros `/api/publicaciones/mias`. Se debe cuidar cuál pantalla usa cada ruta. |
+| `optionalAuth`                 | No debe cambiarse por `requireAuth` en vistas, porque las visualizaciones deben registrarse también para visitantes.                              |
+| Multimedia con Cloudinary      | Si fallan Cloudinary o sus variables de entorno, puede fallar la subida de imágenes.                                                              |
+| Límite de imágenes             | Actualmente se permite un máximo de 5 imágenes por carga. Cambiar esto requiere revisar diseño, rendimiento y almacenamiento.                     |
+| Eliminación lógica             | No se debe eliminar físicamente la publicación de la base de datos. Solo debe ocultarse o cambiar de estado.                                      |
+| Permisos de propietario        | Editar, eliminar y modificar parámetros debe validar que la publicación pertenezca al usuario autenticado.                                        |
+| Estadísticas en cero           | Si no existen registros, el frontend debe mostrar `0` en vistas y compartidos.                                                                    |
+| Resumen final                  | Debe ser solo lectura y permitir volver sin perder información.                                                                                   |
+| Consistencia visual            | Los modales de editar, eliminar, publicar, error y éxito deben tener estilo uniforme.                                                             |
+| Formularios largos             | Se debe mantener el estado al retroceder entre pasos para no perder información.                                                                  |
+| Publicidad                     | El flujo de publicidad depende de confirmaciones de pago o checkout, por lo que debe manejar errores y cancelaciones.                             |
+| Estadísticas por zona          | Debe validarse que `zonaId` y `tipoOperacion` existan antes de consultar el backend.                                                              |
+| Tutorial de publicación        | Debe mostrarse solo si el usuario aún no confirmó que ya lo vio.                                                                                  |
+| Servicios frontend             | Deben mantenerse alineados con los endpoints reales del backend para evitar rutas rotas.                                                          |
+| Tipado TypeScript              | Los contratos deben mantenerse actualizados en `frontend/src/types/publicacion.ts` para evitar inconsistencias entre frontend y backend.          |
