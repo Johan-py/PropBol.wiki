@@ -54,7 +54,7 @@ La **HOME Page** está compuesta por módulos desacoplados y reutilizables organ
 
 ## 3.1. Header Global
 
-<img width="600" height="499" alt="image" src="https://github.com/user-attachments/assets/ef33fdd5-bcb2-46f7-b413-5720c78be052" />
+<img width="571" height="477" alt="image" src="https://github.com/user-attachments/assets/84837380-6ac7-44b5-98ee-7bb821a5aceb" />
 
 
 | Comportamiento |
