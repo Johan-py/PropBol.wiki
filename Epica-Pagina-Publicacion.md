@@ -1,192 +1,251 @@
 # EPIC Página de Publicación / Gestión de Publicaciones de Inmuebles
 
+## Información General
+
+| Campo | Descripción |
+|---|---|
+| **Nombre del Feature** | EPIC Página de Publicación / Gestión de Publicaciones de Inmuebles |
+| **Módulo General** | Publicaciones de inmuebles |
+| **Estado** | En Desarrollo |
+| **Alcance** | Documenta únicamente la EPIC de publicaciones y sus funcionalidades relacionadas, sin modificar ni incluir otras funcionalidades externas al flujo. |
+
+---
+
 ## Índice
 
 | N° | Sección |
 |---:|---------|
-| 1 | [Contexto](#1-contexto) |
-| 2 | [Arquitectura del Módulo](#2-arquitectura-del-módulo) |
-| 3 | [Backend](#3-backend) |
+| 1 | [Objetivo y Contexto](#1-objetivo-y-contexto) |
+| 2 | [Arquitectura del Módulo Frontend](#2-arquitectura-del-módulo-frontend) |
+| 3 | [Arquitectura del Módulo Backend](#3-arquitectura-del-módulo-backend) |
 | 4 | [Endpoints del Backend](#4-endpoints-del-backend) |
-| 5 | [Contratos de Integración: Inputs y Outputs](#5-contratos-de-integración-inputs-y-outputs) |
+| 5 | [Contratos de Integración](#5-contratos-de-integración) |
 | 6 | [Estrategia de Validación y Pruebas del Feature](#6-estrategia-de-validación-y-pruebas-del-feature) |
 | 7 | [Puntos de Dolor, Deuda Técnica o Gotchas](#7-puntos-de-dolor-deuda-técnica-o-gotchas) |
 
 ---
 
-# 1. Contexto
+# 1. Objetivo y Contexto
 
 La EPIC de **Publicaciones de Inmuebles** permite que un usuario pueda registrar, publicar, visualizar, editar, eliminar y administrar sus propiedades dentro de la plataforma inmobiliaria.
 
-Esta funcionalidad conecta al propietario, que necesita ofrecer sus inmuebles, con el visitante o usuario interesado, que necesita revisar información clara antes de contactarse.
+El flujo inicia desde el **Home** o **Header global** y continúa con:
 
-Dentro de esta EPIC se incluyen funcionalidades como:
-
-- Publicación de inmuebles.
 - Validación de sesión.
-- Límite de publicaciones gratuitas.
+- Validación del límite de publicaciones gratuitas.
+- Registro de datos obligatorios.
+- Registro de ubicación.
 - Carga multimedia.
 - Parámetros personalizados.
 - Resumen final.
-- Edición de publicaciones.
-- Eliminación de publicaciones.
-- Detalle público.
-- Mapas.
-- Estadísticas de vistas y compartidos.
-- Tutorial de publicación.
-- Publicidad de propiedades.
+- Confirmación de la publicación.
+
+Esta funcionalidad es importante porque conecta dos necesidades principales del sistema:
+
+- El propietario necesita publicar y gestionar sus inmuebles.
+- El visitante o usuario interesado necesita ver información clara y completa de una propiedad antes de contactarse con el anunciante.
+
+La EPIC también incluye la administración posterior de la publicación desde **Mis publicaciones**, donde el usuario puede:
+
+- Editar publicaciones.
+- Eliminar publicaciones.
+- Actualizar multimedia.
+- Revisar estadísticas de vistas y compartidos.
+- Publicitar una propiedad.
+
+Además, contempla el detalle público con imágenes, mapa, descripción, contacto y características adicionales.
 
 ---
 
-# 2. Arquitectura del Módulo
+# 2. Arquitectura del Módulo Frontend
+
+El frontend se encarga de mostrar las pantallas, formularios, tarjetas, modales y servicios que permiten al usuario interactuar con todo el ciclo de vida de una publicación inmobiliaria.
+
+---
 
 ## 2.1. Rutas
 
-| Módulo / Carpeta | Función dentro de la EPIC |
+| Ruta / Carpeta | Función dentro de la EPIC |
 |---|---|
-| `frontend/src/app/registro-inmueble/page.tsx` | Pantalla principal para iniciar el registro de una propiedad. |
-| `frontend/src/app/resumen-final/page.tsx` | Página que muestra el resumen final de la publicación antes de confirmar. |
-| `frontend/src/components/publicacion/` | Componentes relacionados con publicar, editar, eliminar, confirmar, errores, progreso y modales. |
-| `frontend/src/components/contenido-multimedia/` | Componentes para agregar fotos y videos al inmueble. |
-| `frontend/src/components/resumen-final/` | Componentes que muestran la información final de la propiedad antes de publicarla. |
-| `frontend/src/components/detalle-propiedad/` | Componentes de la página pública de detalle de propiedad. |
-| `frontend/src/components/extras-propiedad/` | Componentes para mostrar extras o tags adicionales de la propiedad. |
-| `frontend/src/services/publicaciones.service.ts` | Servicio frontend para consumir endpoints de publicaciones. |
-| `frontend/src/services/publicacion.service.ts` | Servicio frontend para acciones de publicaciones, estadísticas y publicidad. |
+| `frontend/src/app/registro-inmueble/page.tsx` | Pantalla principal donde el usuario inicia y completa el registro de una propiedad. |
+| `frontend/src/app/resumen-final/page.tsx` | Página que recibe el ID de la publicación y renderiza el resumen final antes de confirmar. |
+| `frontend/src/app/detalle-propiedad/[id]/page.tsx` | Vista pública del detalle de una propiedad seleccionada desde resultados o filtros. |
+| `frontend/src/app/api/estadisticas-zona/route.ts` | Ruta proxy de Next.js que consulta estadísticas por zona y tipo de operación hacia el backend. |
+| `frontend/src/components/publicacion/` | Carpeta de componentes relacionados con gestión, confirmación, eliminación, publicidad y estados de publicación. |
+| `frontend/src/components/contenido-multimedia/` | Carpeta de componentes para agregar fotos y videos durante el flujo. |
+| `frontend/src/components/resumen-final/` | Componentes que muestran la revisión final de datos antes de publicar. |
+| `frontend/src/components/detalle-propiedad/` | Componentes visuales para la página de detalle pública. |
+| `frontend/src/components/extras-propiedad/` | Componentes para mostrar extras, tags o características adicionales. |
+| `frontend/src/services/publicaciones.service.ts` | Servicio para consumir endpoints principales de publicaciones. |
+| `frontend/src/services/publicacion.service.ts` | Servicio para acciones de publicaciones, estadísticas y publicidad. |
 
 ---
 
 ## 2.2. Componentes Clave
 
-| Funcionalidad | Descripción |
+| Componente / Carpeta | Función |
 |---|---|
-| Acceso desde Header/Home | Permite ingresar al flujo de publicación desde la navegación principal. |
-| Validación de sesión | Si el usuario no está logueado, se redirige al login o registro. |
-| Validación de límite gratuito | Si el usuario alcanzó el límite de publicaciones gratuitas, se muestra un modal de planes o pagos. |
-| Formulario de publicación | Permite ingresar datos obligatorios del inmueble como título, precio, tipo, descripción, habitaciones, baños, dirección y zona. |
-| Contenido multimedia | Permite agregar imágenes y videos para mostrar mejor la propiedad. |
-| Parámetros personalizados | Permite agregar características adicionales como balcón, terraza, vista panorámica u otros. |
-| Resumen final | Muestra toda la información ingresada antes de confirmar la publicación. |
-| Confirmación de publicación | Permite finalizar el proceso y publicar el inmueble. |
-| Mis publicaciones | Muestra las propiedades creadas por el usuario autenticado. |
-| Editar publicación | Permite actualizar los datos de una propiedad propia. |
-| Editar multimedia | Permite modificar imágenes o videos de una publicación. |
-| Eliminar publicación | Permite retirar una propiedad mediante eliminación lógica. |
-| Detalle de propiedad | Muestra la vista pública del inmueble con imágenes, mapa, descripción, contacto y parámetros. |
-| Estadísticas | Muestra visualizaciones y compartidos de cada publicación. |
-| Publicidad de propiedad | Permite iniciar, confirmar o cancelar la publicidad de una publicación. |
-| Tutorial de publicación | Muestra una guía inicial al usuario para orientar el proceso de publicación. |
+| `PublicacionCard.tsx` | Muestra una publicación en formato tarjeta, incluyendo datos generales, acciones y estadísticas cuando corresponde. |
+| `PublicarModal.tsx` | Modal usado para confirmar o iniciar el proceso de publicación. |
+| `ConfirmDeleteModal.tsx` | Modal de confirmación antes de eliminar una publicación. |
+| `DeleteSuccessModal.tsx` | Modal de éxito al completar la eliminación lógica. |
+| `DeleteErrorModal.tsx` | Modal de error cuando no se puede eliminar una publicación. |
+| `EditarMultimediaModal.tsx` | Permite actualizar imágenes o videos asociados a una publicación existente. |
+| `CancelPromocionModal.tsx` | Modal para cancelar publicidad o promoción de una publicación. |
+| `PromocionModal.tsx` | Modal para iniciar o gestionar la publicidad de una propiedad. |
+| `ProgressBar.tsx` | Muestra el avance durante el proceso de publicación o confirmación. |
+| `ErrorPanel.tsx` | Muestra errores detectados en el flujo de publicación. |
+| `SuccessModal.tsx` | Muestra confirmaciones exitosas dentro del flujo. |
+| `FotosSection.tsx` | Sección para agregar y visualizar imágenes del inmueble. |
+| `VideosSection.tsx` | Sección para registrar o mostrar enlaces de video. |
+| `PlanModal.tsx` | Modal que puede redirigir a planes o pagos cuando se supera el límite gratuito. |
+| `GaleriaPropiedad.tsx` | Muestra la galería de imágenes en el detalle de propiedad. |
+| `ResumenPropiedad.tsx` | Muestra datos principales como precio, título, operación y ubicación. |
+| `DescripcionPropiedad.tsx` | Muestra la descripción del inmueble de forma legible. |
+| `DetallesPropiedad.tsx` | Muestra características como habitaciones, baños, superficie y otros datos. |
+| `UbicacionPropiedad.tsx` | Muestra la ubicación del inmueble en el detalle. |
+| `MapaInteractivo.tsx` | Permite visualizar la ubicación en mapa. |
+| `ContactoPropiedad.tsx` | Muestra opciones para contactar al propietario o agente. |
+| `CompartirPublicacion.tsx` | Permite compartir una propiedad y registrar el evento de compartido. |
+| `ExtrasPropiedad.tsx / TagsPropiedad.tsx` | Muestra parámetros, extras o características adicionales de la propiedad. |
+| `ResumenPanel.tsx` | Componente principal que renderiza el resumen final antes de confirmar. |
 
 ---
 
-## 2.3. Flujo General
+## 2.3. Flujo de Interacción
 
-### Flujo de publicación
+El flujo principal inicia desde el **Header Global** o **Home**. Desde ahí el usuario puede publicar una propiedad, buscar inmuebles, ingresar a **Mis publicaciones** o revisar su perfil.
 
-1. El usuario ingresa desde el **Header** o **Home**.
-2. El sistema valida si el usuario inició sesión.
-3. Si el usuario no está autenticado, se redirige a **Login / Registro**.
-4. Si el usuario está autenticado, se valida el límite de publicaciones gratuitas.
-5. El usuario completa el formulario de publicación.
-6. El usuario agrega imágenes o videos.
-7. El usuario agrega parámetros personalizados.
-8. El sistema muestra el resumen final.
-9. El usuario confirma la publicación.
-10. La publicación queda disponible en la plataforma.
+### Resumen del flujo
 
-### Flujo de edición
+- El usuario autenticado puede publicar y gestionar inmuebles.
+- El visitante puede buscar y revisar detalles.
+- Las acciones privadas requieren sesión activa.
 
-1. El usuario ingresa a **Mis publicaciones**.
-2. Selecciona una publicación propia.
-3. Edita datos principales o multimedia.
-4. El backend valida permisos de propietario.
-5. Los cambios se guardan correctamente.
+### Acciones que requieren sesión activa
 
-### Flujo de eliminación
-
-1. El usuario ingresa a **Mis publicaciones**.
-2. Selecciona una publicación propia.
-3. Confirma la eliminación.
-4. El sistema realiza una eliminación lógica.
-5. La publicación deja de mostrarse públicamente.
-
-### Flujo de visualización pública
-
-1. El visitante o usuario ingresa al detalle de una propiedad.
-2. El sistema carga imágenes, descripción, ubicación, contacto y parámetros.
-3. Se registra una vista de la publicación o inmueble.
-4. El usuario puede compartir la propiedad.
-5. Si comparte la publicación, se registra un compartido.
-
-### Flujo de publicidad
-
-1. El usuario ingresa a **Mis publicaciones**.
-2. Selecciona una propiedad.
-3. Inicia el proceso de publicidad.
-4. El sistema puede generar una URL de checkout o flujo de pago.
-5. El usuario confirma la publicidad.
-6. La publicación pasa a estado de promoción activa.
+- Publicar.
+- Editar.
+- Eliminar.
+- Confirmar publicación.
+- Publicitar.
+- Modificar parámetros.
+- Acceder a Mis publicaciones.
 
 ---
 
-## 2.4. Servicios Frontend
+## 2.4. Estados y UX
 
-| Servicio | Función |
+| Estado / UX | Comportamiento esperado |
 |---|---|
-| `obtenerMisPublicaciones()` | Obtiene las publicaciones del usuario autenticado. |
-| `obtenerDetallePublicacion(id)` | Obtiene la información pública detallada de una publicación. |
-| `editarPublicacion(id, payload)` | Envía cambios para actualizar una publicación. |
+| Usuario no autenticado | Al intentar publicar o ingresar a Mis publicaciones, el sistema redirige al login o registro. |
+| Sesión activa | El usuario puede acceder al formulario, Mis publicaciones y acciones protegidas. |
+| Límite gratuito alcanzado | Se bloquea el ingreso al formulario y se muestra un modal con opción hacia planes o pagos. |
+| Formulario incompleto | Se resaltan campos obligatorios y se muestran mensajes claros. |
+| Datos válidos | El sistema permite avanzar a la siguiente etapa del flujo. |
+| Resumen final | La información se muestra en modo solo lectura antes de confirmar. |
+| Publicando inmueble | Se muestra barra de progreso, botón en estado `Publicando...` y bloqueo de acciones duplicadas. |
+| Publicación exitosa | Se muestra mensaje de éxito y la publicación aparece en Mis publicaciones. |
+| Edición con cambios | Se habilita guardar y se muestra confirmación antes de actualizar. |
+| Edición sin cambios | El sistema puede cerrar el formulario o indicar `No se detectaron cambios`. |
+| Eliminación | Se muestra modal de confirmación y luego modal de éxito o error. |
+| Detalle público | Muestra imágenes, descripción, mapa, contacto, parámetros y estadísticas visibles. |
+| Error de conexión o servidor | Se muestra mensaje de error sin perder los datos ingresados. |
+| Tutorial pendiente | Se muestra el tutorial de publicación si el usuario aún no lo confirmó. |
+
+---
+
+## 2.5. Servicios y Funciones Frontend
+
+| Función / Servicio | Descripción |
+|---|---|
+| `obtenerMisPublicaciones()` | Obtiene las publicaciones del usuario autenticado desde `/api/publicaciones/mias`. |
+| `obtenerDetallePublicacion(id)` | Obtiene el detalle público de una publicación por ID. |
+| `editarPublicacion(id, payload)` | Envía datos modificados para actualizar una publicación. |
 | `eliminarPublicacion(id)` | Solicita la eliminación lógica de una publicación. |
-| `editarMultimediaPublicacion(id, formData)` | Envía imágenes nuevas o multimedia actualizada. |
-| `obtenerMisPublicacionesConEstadisticas()` | Obtiene publicaciones con vistas y compartidos. |
-| `iniciarPublicidad(publicacionId)` | Inicia el proceso de publicidad de una propiedad. |
+| `editarMultimediaPublicacion(id, formData)` | Envía imágenes nuevas o multimedia actualizada con `FormData`. |
+| `toggleEstado(id, activa)` | Cambia el estado de una publicación entre activa o pausada, según servicio de perfil. |
+| `obtenerMisPublicacionesConEstadisticas()` | Obtiene publicaciones del usuario incluyendo `totalVisualizaciones` y `totalCompartidos`. |
+| `iniciarPublicidad(publicacionId)` | Inicia el proceso de publicidad de una publicación y puede devolver `checkoutUrl`. |
 | `confirmarPublicidad(publicacionId, paymentIntentId, planId)` | Confirma el pago o activación de publicidad. |
 | `cancelarPublicidad(publicacionId)` | Cancela una publicidad activa. |
-| `obtenerEstadoPublicidad(publicacionId)` | Consulta si la publicación tiene publicidad activa. |
+| `obtenerEstadoPublicidad(publicacionId)` | Consulta si una publicación tiene publicidad activa o estado asociado. |
+| `API /estadisticas-zona` | Ruta frontend que valida `zonaId` y `tipoOperacion` antes de consultar el backend. |
 
 ---
 
-# 3. Backend
+# 3. Arquitectura del Módulo Backend
 
-## 3.1. Módulos Principales del Backend
+El backend se encarga de validar, proteger, registrar, consultar y actualizar la información relacionada con publicaciones.
+
+La EPIC se divide en módulos especializados para:
+
+- Registro.
+- Publicaciones.
+- Multimedia.
+- Parámetros.
+- Estadísticas.
+- Tutorial.
+- Publicidad.
+
+---
+
+## 3.1. Módulos del Backend
 
 | Módulo / Carpeta | Función dentro de la EPIC |
 |---|---|
-| `backend/src/modules/registro-publicacion/` | Maneja el registro inicial de propiedades. |
-| `backend/src/modules/publicaciones/` | Gestiona listado, detalle, edición, eliminación, resumen, confirmación y publicidad. |
-| `backend/src/modules/multimedia/` | Maneja imágenes, videos y subida a Cloudinary. |
-| `backend/src/modules/parametros-publicacion/` | Gestiona parámetros personalizados de propiedades. |
+| `backend/src/modules/registro-publicacion/` | Maneja el registro inicial de propiedades. Valida datos, usuario autenticado y límite gratuito. |
+| `backend/src/modules/publicaciones/` | Gestiona Mis publicaciones, detalle, resumen final, confirmación, edición, eliminación, multimedia y publicidad. |
+| `backend/src/modules/multimedia/` | Gestiona imágenes, videos, validaciones de archivo y subida a Cloudinary. |
+| `backend/src/modules/parametros-publicacion/` | Gestiona parámetros personalizados y su relación con publicaciones. |
 | `backend/src/modules/estadisticas-publicacion/` | Registra vistas, compartidos y consultas estadísticas. |
-| `backend/src/modules/tutorial-publicacion/` | Maneja el tutorial de publicación y su estado por usuario. |
+| `backend/src/modules/tutorial-publicacion/` | Maneja el contenido del tutorial y el estado de confirmación por usuario. |
 | `backend/src/middleware/auth.middleware.ts` | Protege rutas que requieren usuario autenticado. |
-| `backend/src/middleware/optional-auth.middleware.ts` | Permite rutas con usuario opcional, especialmente para registrar vistas. |
+| `backend/src/middleware/optional-auth.middleware.ts` | Permite identificar usuarios con token válido, pero deja pasar visitantes sin sesión para registrar vistas. |
 
 ---
 
-## 3.2. Funciones Principales del Backend
+## 3.2. Responsabilidades del Backend
 
-| Funcionalidad | Descripción |
+| Responsabilidad | Descripción |
 |---|---|
 | Crear propiedad | Registra inmueble, publicación y ubicación dentro de una transacción. |
-| Validar límite gratuito | Antes de publicar, verifica cuántas publicaciones tiene el usuario. |
-| Listar mis publicaciones | Devuelve las propiedades creadas por el usuario autenticado. |
-| Obtener detalle | Devuelve la información completa para la vista pública de una publicación. |
-| Obtener resumen final | Devuelve los datos necesarios para mostrar la revisión antes de publicar. |
-| Confirmar publicación | Cambia o confirma el estado de una publicación. |
-| Editar publicación | Actualiza los datos principales de una publicación propia. |
-| Editar multimedia | Permite actualizar imágenes o videos de una publicación. |
-| Eliminar publicación | Realiza una eliminación lógica, sin borrar físicamente de la base de datos. |
-| Gestionar parámetros y tags | Crea, lista y asocia parámetros personalizados y tags a publicaciones. |
-| Gestionar multimedia | Sube imágenes a Cloudinary y registra enlaces de video. |
-| Registrar estadísticas | Registra vistas y compartidos de publicaciones o inmuebles. |
-| Gestionar publicidad | Inicia, confirma, cancela y consulta publicidad de una publicación. |
+| Validar límite gratuito | Cuenta las publicaciones del usuario antes de permitir crear una nueva. |
+| Listar publicaciones propias | Devuelve solo las publicaciones pertenecientes al usuario autenticado. |
+| Obtener detalle público | Devuelve datos necesarios para mostrar la propiedad a usuarios y visitantes. |
+| Obtener resumen final | Devuelve datos finales para revisión antes de publicar. |
+| Confirmar publicación | Finaliza el proceso de publicación después de la revisión. |
+| Editar publicación | Actualiza datos principales de una publicación propia. |
+| Editar multimedia | Actualiza imágenes o videos de una publicación. |
+| Eliminar publicación | Realiza eliminación lógica sin borrar físicamente la publicación de la base de datos. |
+| Gestionar parámetros | Lista, crea y asocia parámetros personalizados a publicaciones. |
+| Registrar multimedia | Sube imágenes a Cloudinary y registra videos. |
+| Registrar estadísticas | Registra visualizaciones y compartidos de publicaciones o inmuebles. |
+| Gestionar publicidad | Inicia, confirma, cancela y consulta publicidad de propiedades. |
 | Gestionar tutorial | Consulta y confirma si el usuario ya vio el tutorial de publicación. |
+
+---
+
+## 3.3. Validaciones y Reglas de Negocio
+
+| Regla / Validación | Descripción |
+|---|---|
+| Autenticación requerida | Publicar, editar, eliminar, confirmar, publicitar y modificar parámetros requieren token válido. |
+| Autenticación opcional | Las vistas usan `optionalAuth` para permitir visitantes y usuarios logueados. |
+| Límite de publicaciones gratuitas | Si el usuario supera el límite permitido, se lanza `LIMIT_REACHED` y se bloquea el flujo. |
+| Transacción al crear | La creación registra inmueble, publicación y ubicación dentro de una transacción para mantener consistencia. |
+| Propietario obligatorio | Solo el dueño puede editar, eliminar o modificar parámetros de una publicación. |
+| Eliminación lógica | La publicación se oculta o cambia de estado, pero no se elimina físicamente. |
+| Multimedia | Solo se aceptan PNG, JPG o JPEG, máximo 5 MB por imagen y hasta 5 imágenes por carga. |
+| Parámetro duplicado | No se debe crear un parámetro personalizado si ya existe. |
+| Resumen final | Debe mostrar información en solo lectura y conservar datos si el usuario vuelve. |
+| Estadísticas en cero | Si no existen vistas o compartidos, el frontend debe mostrar `0`. |
 
 ---
 
 # 4. Endpoints del Backend
 
-Los endpoints se agrupan por módulo para que sea más fácil identificar qué ruta consume cada funcionalidad.
+Los endpoints de la EPIC se concentran en las siguientes tablas. Se recomienda mantener esta sección como referencia principal para integración entre frontend y backend.
 
 ---
 
@@ -195,7 +254,7 @@ Los endpoints se agrupan por módulo para que sea más fácil identificar qué r
 | Método | Endpoint | Auth | Descripción |
 |---|---|---|---|
 | `POST` | `/api/properties` | Sí | Crea una propiedad nueva. Valida campos, usuario autenticado y límite gratuito. |
-| `POST` | `/api/properties/cancel` | No obligatorio | Cancela la operación de registro y retorna mensaje de cancelación. |
+| `POST` | `/api/properties/cancel` | No obligatorio | Cancela la operación de registro y retorna un mensaje de cancelación. |
 
 ---
 
@@ -208,8 +267,8 @@ Los endpoints se agrupan por módulo para que sea más fácil identificar qué r
 | `GET` | `/api/publicaciones/:id/detalle` | No obligatorio | Obtiene el detalle público de una publicación. |
 | `GET` | `/api/publicaciones/inmueble/:inmuebleId/detalle` | No obligatorio | Obtiene el detalle público mediante el ID del inmueble. |
 | `PATCH` | `/api/publicaciones/:id/confirmar` | Sí | Confirma o finaliza el proceso de publicación. |
-| `PUT` | `/api/publicaciones/:id` | Sí | Edita los datos principales de una publicación. |
-| `PUT` | `/api/publicaciones/:id/multimedia` | Sí | Actualiza la multimedia de una publicación. |
+| `PUT` | `/api/publicaciones/:id` | Sí | Edita los datos principales de una publicación propia. |
+| `PUT` | `/api/publicaciones/:id/multimedia` | Sí | Actualiza multimedia de una publicación usando carga de archivos. |
 | `DELETE` | `/api/publicaciones/:id` | Sí | Elimina lógicamente una publicación propia. |
 
 ---
@@ -218,9 +277,9 @@ Los endpoints se agrupan por módulo para que sea más fácil identificar qué r
 
 | Método | Endpoint | Auth | Descripción |
 |---|---|---|---|
-| `GET` | `/api/:publicacionId/multimedia` | Sí | Obtiene las imágenes y videos de una publicación. |
+| `GET` | `/api/:publicacionId/multimedia` | Sí | Obtiene imágenes y videos de una publicación. |
 | `POST` | `/api/:publicacionId/multimedia/video-link` | Sí | Registra un enlace de video para una publicación. |
-| `POST` | `/api/:publicacionId/multimedia/images` | Sí | Sube imágenes de una publicación usando Multer y Cloudinary. |
+| `POST` | `/api/:publicacionId/multimedia/images` | Sí | Sube imágenes mediante Multer y Cloudinary. |
 
 ---
 
@@ -228,10 +287,10 @@ Los endpoints se agrupan por módulo para que sea más fácil identificar qué r
 
 | Método | Endpoint | Auth | Descripción |
 |---|---|---|---|
-| `GET` | `/api/parametros` | No obligatorio | Lista los parámetros personalizados disponibles. |
+| `GET` | `/api/parametros` | No obligatorio | Lista parámetros personalizados disponibles. |
 | `POST` | `/api/parametros` | Sí | Crea un nuevo parámetro personalizado. |
-| `GET` | `/api/publicaciones/:publicacionId/parametros` | No obligatorio | Obtiene los parámetros asociados a una publicación. |
-| `PUT` | `/api/publicaciones/:publicacionId/parametros` | Sí | Reemplaza o actualiza los parámetros de una publicación propia. |
+| `GET` | `/api/publicaciones/:publicacionId/parametros` | No obligatorio | Obtiene parámetros asociados a una publicación. |
+| `PUT` | `/api/publicaciones/:publicacionId/parametros` | Sí | Reemplaza o actualiza parámetros de una publicación propia. |
 
 ---
 
@@ -239,13 +298,13 @@ Los endpoints se agrupan por módulo para que sea más fácil identificar qué r
 
 | Método | Endpoint | Auth | Descripción |
 |---|---|---|---|
-| `POST` | `/api/publicaciones/:publicacionId/vistas` | Opcional | Registra una vista de una publicación. Permite visitantes no logueados. |
+| `POST` | `/api/publicaciones/:publicacionId/vistas` | Opcional | Registra una vista de una publicación. Permite visitante no logueado. |
 | `POST` | `/api/inmuebles/:inmuebleId/vistas` | Opcional | Registra una vista usando el ID del inmueble. |
 | `POST` | `/api/publicaciones/:publicacionId/compartidos` | Sí | Registra que una publicación fue compartida. |
 | `POST` | `/api/inmuebles/:inmuebleId/compartidos` | Sí | Registra compartido usando el ID del inmueble. |
-| `POST` | `/api/publicaciones/estadisticas-publicas/resumen` | No obligatorio | Obtiene un resumen público de estadísticas de varias publicaciones. |
+| `POST` | `/api/publicaciones/estadisticas-publicas/resumen` | No obligatorio | Obtiene resumen público de estadísticas para varias publicaciones. |
 | `GET` | `/api/publicaciones/:publicacionId/estadisticas` | Sí | Obtiene vistas y compartidos de una publicación. |
-| `GET` | `/api/usuarios/me/propiedades-vistas` | Sí | Obtiene las propiedades vistas por el usuario autenticado. |
+| `GET` | `/api/usuarios/me/propiedades-vistas` | Sí | Obtiene propiedades vistas por el usuario autenticado. |
 
 ---
 
@@ -253,10 +312,10 @@ Los endpoints se agrupan por módulo para que sea más fácil identificar qué r
 
 | Método | Endpoint | Auth | Descripción |
 |---|---|---|---|
-| `POST` | `/api/publicaciones/:id/publicitar` | Sí | Inicia el proceso de publicidad y puede retornar una URL de checkout. |
-| `POST` | `/api/publicaciones/:id/publicitar/confirmar` | Sí | Confirma el pago o activación de publicidad. |
-| `DELETE` | `/api/publicaciones/:id/publicitar/cancelar` | Sí | Cancela una publicidad activa. |
-| `GET` | `/api/publicaciones/:id/publicitar/estado` | No obligatorio | Consulta el estado de publicidad de una publicación. |
+| `POST` | `/api/publicaciones/:id/publicitar` | Sí | Inicia proceso de publicidad y puede retornar una URL de checkout. |
+| `POST` | `/api/publicaciones/:id/publicitar/confirmar` | Sí | Confirma pago o activación de publicidad. |
+| `DELETE` | `/api/publicaciones/:id/publicitar/cancelar` | Sí | Cancela publicidad activa de una publicación. |
+| `GET` | `/api/publicaciones/:id/publicitar/estado` | No obligatorio | Consulta estado de publicidad de una publicación. |
 
 ---
 
@@ -264,7 +323,7 @@ Los endpoints se agrupan por módulo para que sea más fácil identificar qué r
 
 | Método | Endpoint | Auth | Descripción |
 |---|---|---|---|
-| `GET` | `/api/tutorial-publicacion/` | Sí | Obtiene el contenido del tutorial de publicación. |
+| `GET` | `/api/tutorial-publicacion/` | Sí | Obtiene contenido del tutorial de publicación. |
 | `GET` | `/api/tutorial-publicacion/estado` | Sí | Consulta si el usuario debe ver el tutorial. |
 | `POST` | `/api/tutorial-publicacion/confirmar` | Sí | Confirma que el usuario ya vio el tutorial. |
 
@@ -274,11 +333,25 @@ Los endpoints se agrupan por módulo para que sea más fácil identificar qué r
 
 | Método | Endpoint | Auth | Descripción |
 |---|---|---|---|
-| `GET` | `/api/estadisticas-zona?zonaId=:zonaId&tipoOperacion=:tipoOperacion` | Sí | Consulta estadísticas según zona y tipo de operación. |
+| `GET` | `/api/estadisticas-zona?zonaId=:zonaId&tipoOperacion=:tipoOperacion` | No obligatorio | Consulta estadísticas según zona y tipo de operación. |
 
 ---
 
-# 5. Contratos de Integración: Inputs y Outputs
+## 4.9. Rutas de Perfil Relacionadas con Publicaciones
+
+| Método | Endpoint | Auth | Descripción |
+|---|---|---|---|
+| `PATCH` | `/api/perfil/usuario/publicaciones/:id/estado` | Sí | Cambia estado activo o pausado de una publicación desde el perfil. |
+| `DELETE` | `/api/perfil/usuario/publicaciones/:id` | Sí | Elimina una publicación desde rutas antiguas o de perfil. |
+| `GET` | `/api/perfil/usuario/mis-publicaciones` | Sí | Obtiene publicaciones del usuario desde rutas de perfil. |
+
+---
+
+# 5. Contratos de Integración
+
+Este punto indica qué datos necesita cada parte del sistema para comunicarse correctamente con el módulo de publicaciones.
+
+---
 
 ## 5.1. Inputs Principales
 
@@ -331,7 +404,8 @@ interface ReplacePublicationParametersPayload {
 
 ```ts
 FormData {
-  imagenesNuevas: File[]
+  imagenesNuevas: File[];
+  images: File[];
 }
 ```
 
@@ -343,21 +417,35 @@ FormData {
 |---|---|
 | Crear publicación | Se crea inmueble, publicación y ubicación. |
 | Confirmar publicación | La publicación queda disponible en la plataforma. |
-| Editar publicación | Los datos modificados se actualizan. |
+| Editar publicación | Los datos modificados se actualizan y se reflejan en Mis publicaciones. |
 | Eliminar publicación | La publicación cambia de estado y deja de mostrarse públicamente. |
 | Subir multimedia | Se registran imágenes o videos asociados a la publicación. |
 | Crear parámetros | Se registra un nuevo parámetro personalizado. |
 | Actualizar parámetros | Se asocian parámetros a una publicación. |
-| Registrar vista | Aumenta el contador de visualizaciones. Esto incluye hasta las propias vistas del mismo usuario de sus propias publicaciones. |
-| Registrar compartido | Aumenta el contador de compartidos. También incluye la cantidad de compartidos del mismo usuario. |
+| Registrar vista | Aumenta el contador de visualizaciones. |
+| Registrar compartido | Aumenta el contador de compartidos. |
 | Confirmar tutorial | El tutorial ya no se muestra nuevamente al usuario. |
-| Publicitar propiedad | La publicación pasa a un flujo de promoción o publicidad. |
+| Publicitar propiedad | La publicación entra a un flujo de promoción o publicidad. |
 
 ---
 
 # 6. Estrategia de Validación y Pruebas del Feature
 
-## 6.1. Validación Manual Obligatoria
+Actualmente no se identificó una carpeta específica de pruebas automatizadas para esta EPIC. Por ello, se recomienda mantener validación manual obligatoria y posteriormente agregar pruebas unitarias e integrales para los casos críticos.
+
+---
+
+## 6.1. Tests Automatizados
+
+| Campo | Detalle |
+|---|---|
+| Ubicación de tests | No identificado actualmente. |
+| Estado | Pendiente / validación manual. |
+| Recomendación | Crear pruebas para validación de límites, permisos, formularios, estadísticas, multimedia y parámetros. |
+
+---
+
+## 6.2. Validación Manual Obligatoria
 
 | Caso | Pasos | Resultado esperado |
 |---|---|---|
@@ -373,6 +461,7 @@ FormData {
 | Compartir propiedad | Hacer clic en compartir. | Aumenta el contador de compartidos. |
 | Subir multimedia | Agregar imágenes PNG/JPG/JPEG. | Las imágenes se suben y quedan asociadas. |
 | Parámetros personalizados | Crear o seleccionar parámetros. | Los parámetros se asocian a la publicación. |
+| Tutorial | Ingresar al flujo con tutorial no confirmado. | El sistema muestra el tutorial y luego permite confirmarlo. |
 | Publicitar propiedad | Iniciar publicidad desde **Mis publicaciones**. | Se inicia o confirma el proceso de publicidad. |
 
 ---
@@ -382,15 +471,17 @@ FormData {
 | Punto de cuidado | Descripción |
 |---|---|
 | Validación del límite gratuito | Debe realizarse antes de entrar al formulario para evitar que el usuario complete datos innecesariamente. |
-| Rutas duplicadas o antiguas | Existen servicios que usan `/api/perfil/usuario/mis-publicaciones` y otros `/api/publicaciones/mias`; se debe cuidar cuál pantalla usa cada ruta. |
+| Rutas duplicadas o antiguas | Existen servicios que usan `/api/perfil/usuario/mis-publicaciones` y otros `/api/publicaciones/mias`. Se debe cuidar cuál pantalla usa cada ruta. |
 | `optionalAuth` | No debe cambiarse por `requireAuth` en vistas, porque las visualizaciones deben registrarse también para visitantes. |
-| Multimedia con Cloudinary | Si falla Cloudinary o sus variables de entorno, puede fallar la subida de imágenes. |
-| Límite de imágenes | Actualmente se permite un máximo de 5 imágenes por carga. |
+| Multimedia con Cloudinary | Si fallan Cloudinary o sus variables de entorno, puede fallar la subida de imágenes. |
+| Límite de imágenes | Actualmente se permite un máximo de 5 imágenes por carga. Cambiar esto requiere revisar diseño, rendimiento y almacenamiento. |
 | Eliminación lógica | No se debe eliminar físicamente la publicación de la base de datos. Solo debe ocultarse o cambiar de estado. |
 | Permisos de propietario | Editar, eliminar y modificar parámetros debe validar que la publicación pertenezca al usuario autenticado. |
 | Estadísticas en cero | Si no existen registros, el frontend debe mostrar `0` en vistas y compartidos. |
 | Resumen final | Debe ser solo lectura y permitir volver sin perder información. |
 | Consistencia visual | Los modales de editar, eliminar, publicar, error y éxito deben tener estilo uniforme. |
 | Formularios largos | Se debe mantener el estado al retroceder entre pasos para no perder información. |
+| Publicidad | El flujo de publicidad depende de confirmaciones de pago o checkout, por lo que debe manejar errores y cancelaciones. |
+| Estadísticas por zona | Debe validarse que `zonaId` y `tipoOperacion` existan antes de consultar el backend. |
 
 ---
