@@ -4,10 +4,10 @@
 <hr>
 <h2>Tabla de Contenidos</h2>
 <ul>
-<li><a href="https://claude.ai/chat/50e4c7a5-25b8-4b68-9de4-038ccb53fdf9#251-rutas">2.5.1 Rutas</a></li>
-<li><a href="https://claude.ai/chat/50e4c7a5-25b8-4b68-9de4-038ccb53fdf9#252-componentes-clave">2.5.2 Componentes Clave</a></li>
-<li><a href="https://claude.ai/chat/50e4c7a5-25b8-4b68-9de4-038ccb53fdf9#253-flujo-de-interacci%C3%B3n">2.5.3 Flujo de Interacción</a></li>
-<li><a href="https://claude.ai/chat/50e4c7a5-25b8-4b68-9de4-038ccb53fdf9#254-estados-y-ux">2.5.4 Estados y UX</a></li>
+<li>2.5.1 Rutas</a></li>
+<li>2.5.2 Componentes Clave</a></li>
+<li>2.5.3 Flujo de Interacción</a></li>
+<li>2.5.4 Estados y UX</a></li>
 </ul>
 <hr>
 <h2>2.5.1 Rutas</h2>
@@ -261,11 +261,11 @@ Normaliza los datos del usuario autenticado antes de guardarlos en almacenamient
 <hr>
 <h2>Tabla de Contenidos</h2>
 <ul>
-<li><a href="https://claude.ai/chat/50e4c7a5-25b8-4b68-9de4-038ccb53fdf9#341-endpoints">3.4.1 Endpoints</a></li>
-<li><a href="https://claude.ai/chat/50e4c7a5-25b8-4b68-9de4-038ccb53fdf9#342-m%C3%B3dulos-relevantes">3.4.2 Módulos Relevantes</a></li>
-<li><a href="https://claude.ai/chat/50e4c7a5-25b8-4b68-9de4-038ccb53fdf9#343-l%C3%B3gica-de-negocio">3.4.3 Lógica de Negocio</a></li>
-<li><a href="https://claude.ai/chat/50e4c7a5-25b8-4b68-9de4-038ccb53fdf9#344-modelos-de-datos">3.4.4 Modelos de Datos</a></li>
-<li><a href="https://claude.ai/chat/50e4c7a5-25b8-4b68-9de4-038ccb53fdf9#variables-de-entorno">Variables de Entorno</a></li>
+<li>3.4.1 Endpoints</a></li>
+<li>3.4.2 Módulos Relevantes</a></li>
+<li>3.4.3 Lógica de Negocio</a></li>
+<li>3.4.4 Modelos de Datos</a></li>
+<li>Variables de Entorno</a></li>
 </ul>
 <hr>
 <h2>3.4.1 Endpoints</h2>
