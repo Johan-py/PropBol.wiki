@@ -54,6 +54,9 @@ La **HOME Page** está compuesta por módulos desacoplados y reutilizables organ
 
 ## 3.1. Header Global
 
+<img width="600" height="499" alt="image" src="https://github.com/user-attachments/assets/ef33fdd5-bcb2-46f7-b413-5720c78be052" />
+
+
 | Comportamiento |
 |---|
 | El Header permanece fijo mediante `sticky` o `fixed`. |
@@ -63,6 +66,9 @@ La **HOME Page** está compuesta por módulos desacoplados y reutilizables organ
 ---
 
 ## 3.2. Banner Principal y Buscador Inteligente
+
+<img width="459" height="415" alt="image" src="https://github.com/user-attachments/assets/2e4e81e4-b809-4d74-8282-90be50396f11" />
+
 
 | Comportamiento |
 |---|
@@ -79,6 +85,9 @@ La **HOME Page** está compuesta por módulos desacoplados y reutilizables organ
 ---
 
 ## 3.3. Exposición de Catálogo y Ofertas
+
+<img width="741" height="286" alt="image" src="https://github.com/user-attachments/assets/66cd50a8-e30d-46f6-8796-36ecd383ddf9" />
+
 
 ### Carrusel Premium
 
@@ -105,6 +114,9 @@ La **HOME Page** está compuesta por módulos desacoplados y reutilizables organ
 ---
 
 ## 3.4. Tráfico de Blogs y Contenido
+
+<img width="728" height="290" alt="image" src="https://github.com/user-attachments/assets/38b50d3c-5b75-454f-95d2-c09e757c168d" />
+
 
 ### RecentBlogs
 
@@ -216,6 +228,9 @@ Los cambios se reflejan automáticamente tras la expiración del TTL del caché.
 ---
 
 ## 7.3. Flujo de Moderación de Blogs
+
+<img width="694" height="144" alt="image" src="https://github.com/user-attachments/assets/1f577cf4-ca26-46ef-92c1-0394980594e1" />
+
 
 ### Reglas de negocio
 
