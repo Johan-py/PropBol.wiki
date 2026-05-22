@@ -1,6 +1,7 @@
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>2.12 Épica: Notificaciones — Frontend</h1>
+<h2>Equipo: La comarca de IS</h2>
 <hr>
 <h2>Tabla de Contenidos</h2>
 <ul>
