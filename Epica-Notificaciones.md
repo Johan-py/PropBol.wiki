@@ -4,10 +4,10 @@
 <hr>
 <h2>Tabla de Contenidos</h2>
 <ul>
-<li><a href="https://claude.ai/chat/50e4c7a5-25b8-4b68-9de4-038ccb53fdf9#2121-rutas">2.12.1 Rutas</a></li>
-<li><a href="https://claude.ai/chat/50e4c7a5-25b8-4b68-9de4-038ccb53fdf9#2122-componentes-clave">2.12.2 Componentes Clave</a></li>
-<li><a href="https://claude.ai/chat/50e4c7a5-25b8-4b68-9de4-038ccb53fdf9#2123-flujo-de-interacci%C3%B3n">2.12.3 Flujo de Interacción</a></li>
-<li><a href="https://claude.ai/chat/50e4c7a5-25b8-4b68-9de4-038ccb53fdf9#2124-estados-y-ux">2.12.4 Estados y UX</a></li>
+<li>2.12.1 Rutas</a></li>
+<li>2.12.2 Componentes Clave</a></li>
+<li>2.12.3 Flujo de Interacción</a></li>
+<li>2.12.4 Estados y UX</a></li>
 </ul>
 <hr>
 <h2>2.12.1 Rutas</h2>
@@ -133,9 +133,9 @@ El usuario llega desde la lista o desde el panel del Navbar. La página hace fet
 <hr>
 <h2>Tabla de Contenidos</h2>
 <ul>
-<li><a href="https://claude.ai/chat/50e4c7a5-25b8-4b68-9de4-038ccb53fdf9#3111-endpoints">3.11.1 Endpoints</a></li>
-<li><a href="https://claude.ai/chat/50e4c7a5-25b8-4b68-9de4-038ccb53fdf9#3112-m%C3%B3dulos-relevantes">3.11.2 Módulos Relevantes</a></li>
-<li><a href="https://claude.ai/chat/50e4c7a5-25b8-4b68-9de4-038ccb53fdf9#3113-l%C3%B3gica-de-negocio">3.11.3 Lógica de Negocio</a></li>
+<li>3.11.1 Endpoints</a></li>
+<li>3.11.2 Módulos Relevantes</a></li>
+<li>3.11.3 Lógica de Negocio</a></li>
 </ul>
 <hr>
 <h2>3.11.1 Endpoints</h2>
