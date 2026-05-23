@@ -87,7 +87,7 @@ Soportan la HU7 de matrices comparativas persistidas.
 
 ---
 
-## 2.8.7. Enums Críticos Utilizados en Filtros
+## Enums Críticos Utilizados en Filtros
 
 Para la parametrización de las URLs y consultas SQL, el backend mapea directamente contra estos enumeradores de la base de datos:
 
