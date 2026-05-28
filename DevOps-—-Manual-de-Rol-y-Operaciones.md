@@ -102,11 +102,11 @@ son mantenidas naturalmente por los propios equipos.
 
 ## 2.2 Resultados del Piloto
 
-| Métrica | Sprint 1 | Sprint 2 | Reducción |
-|---|---|---|---|
-| Incidentes totales | 115 | 53 | 54% |
-| Incidentes Git | 87 | 9 | 89.6% |
-| Otros incidentes | 28 | 44 | — |
+| Métrica | Sprint 1 | Sprint 2 | Sprint 3 | Reducción |
+|---|---|---|---|---|
+| Incidentes totales | 115 | 53 | 7 | 54% |
+| Incidentes Git | 87 | 9 | 1 | 89.6% |
+| Otros incidentes | 28 | 44 | 6 | — |
 
 ---
 
