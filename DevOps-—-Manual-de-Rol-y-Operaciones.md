@@ -1,29 +1,29 @@
 > **Guía para Equipos DevOps en Talleres de Ingeniería de Software**  
 > Versión 1.1 — Basado en piloto exitoso (Sprint 1 · Sprint 2 · Sprint 3)  
-> Clasificación: Uso interno del equipo DevOpsCore
+> Clasificación: Uso interno del equipo DevOps
 
 ---
 
 # Tabla de Contenidos
 
-1. [Propósito y Filosofía del Equipo DevOpsCore](#1-propósito-y-filosofía-del-equipo-devopscore)
+1. [Propósito y Filosofía del Equipo DevOps](#1-propósito-y-filosofía-del-equipo-devops)
 2. [Contexto del Piloto y Resultados](#2-contexto-del-piloto-y-resultados)
-3. [Estructura del Equipo DevOpsCore](#3-estructura-del-equipo-devopscore)
+3. [Estructura del Equipo DevOps](#3-estructura-del-equipo-devops)
 4. [Operaciones por Sprint](#4-operaciones-por-sprint)
-5. [Estándares que DevOpsCore Debe Hacer Cumplir](#5-estándares-que-devopscore-debe-hacer-cumplir)
+5. [Estándares que DevOps Debe Hacer Cumplir](#5-estándares-que-devops-debe-hacer-cumplir)
 6. [Auditorías y Seguridad](#6-auditorías-y-seguridad)
 7. [loreRepo — Sistema de Seguimiento y Scoring](#7-lorerepo--sistema-de-seguimiento-y-scoring)
 8. [Escalamiento y Comunicación](#8-escalamiento-y-comunicación)
-9. [Onboarding para Nuevos Integrantes DevOpsCore](#9-onboarding-para-nuevos-integrantes-devopscore)
+9. [Onboarding para Nuevos Integrantes DevOps](#9-onboarding-para-nuevos-integrantes-devops)
 10. [Glosario](#10-glosario)
 11. [Arquitectura Técnica de loreRepo](#11-arquitectura-técnica-de-lorerepo)
 12. [Control de Versiones del Documento](#12-control-de-versiones-del-documento)
 
 ---
 
-# 1. Propósito y Filosofía del Equipo DevOpsCore
+# 1. Propósito y Filosofía del Equipo DevOps
 
-El equipo DevOpsCore nació como respuesta a un desafío estructural real: coordinar hasta 70 desarrolladores distribuidos en múltiples equipos Scrum, con niveles heterogéneos de madurez técnica y cultural.
+El equipo DevOps nació como respuesta a un desafío estructural real: coordinar hasta 70 desarrolladores distribuidos en múltiples equipos Scrum, con niveles heterogéneos de madurez técnica y cultural.
 
 La misión del equipo no es desarrollar funcionalidades por los demás equipos, sino:
 
@@ -46,7 +46,7 @@ Promover, instalar y custodiar la cultura DevOps en todos los equipos de desarro
 
 ### Soporte activo, no policía
 
-DevOpsCore desbloquea equipos y acompaña procesos. El score existe para mejorar, no para castigar.
+DevOps desbloquea equipos y acompaña procesos. El score existe para mejorar, no para castigar.
 
 ### Cultura sobre herramientas
 
@@ -58,13 +58,13 @@ Todo lo que ocurre en el repositorio debe ser visible, medible y reportable.
 
 ### Temporalidad por diseño
 
-DevOpsCore debe volverse innecesario. Su éxito se mide por qué tan rápido los equipos alcanzan autonomía.
+DevOps debe volverse innecesario. Su éxito se mide por qué tan rápido los equipos alcanzan autonomía.
 
 ---
 
 ## 1.3 Condición de Disolución
 
-El equipo DevOpsCore deja de existir como entidad separada cuando todos los equipos adoptan plenamente la cultura DevOps.
+El equipo DevOps deja de existir como entidad separada cuando todos los equipos adoptan plenamente la cultura DevOps.
 
 En ese punto:
 
@@ -123,9 +123,9 @@ El piloto fue declarado exitoso por el Product Owner debido a:
 
 ---
 
-# 3. Estructura del Equipo DevOpsCore
+# 3. Estructura del Equipo DevOps
 
-El equipo DevOpsCore opera con roles especializados.
+El equipo DevOps opera con roles especializados.
 
 ---
 
@@ -142,8 +142,8 @@ El equipo DevOpsCore opera con roles especializados.
 
 ### Perfil
 
-- Git avanzado.
-- CI/CD profesional.
+- Git medio-alto.
+- CI/CD bajo-medio.
 - Comunicación técnica.
 - Visión organizacional.
 
@@ -234,7 +234,7 @@ El build congelado entra en validación QA.
 
 ### 📊 Sprint Review
 
-DevOpsCore presenta:
+DevOps presenta:
 
 - author_report,
 - sprint_report,
@@ -242,7 +242,7 @@ DevOpsCore presenta:
 
 ---
 
-# 5. Estándares que DevOpsCore Debe Hacer Cumplir
+# 5. Estándares que DevOps Debe Hacer Cumplir
 
 ---
 
@@ -487,6 +487,7 @@ Pipeline: 100
 
 #3 Jhoel Andrés Zeballos Romero
 Score: 88.7/100
+Commits: 50
 Pipeline: 99
 ```
 
@@ -527,9 +528,9 @@ Detecta mal uso de Conventional Commits.
 
 ---
 
-## 7.7 devops_report — Informe Operacional DevOpsCore
+## 7.7 devops_report — Informe Operacional DevOps
 
-El `devops_report` documenta el trabajo del propio equipo DevOpsCore.
+El `devops_report` documenta el trabajo del propio equipo DevOps.
 
 ---
 
@@ -548,7 +549,7 @@ El `devops_report` documenta el trabajo del propio equipo DevOpsCore.
 
 ### Principio
 
-> DevOpsCore también es auditable.
+> DevOps también es auditable.
 
 ---
 
@@ -568,14 +569,14 @@ El `devops_report` documenta el trabajo del propio equipo DevOpsCore.
 
 ## 8.2 Comunicación con Equipos
 
-- DevOpsCore explica.
-- DevOpsCore acompaña.
-- DevOpsCore documenta.
-- DevOpsCore no reemplaza equipos.
+- DevOps explica.
+- DevOps acompaña.
+- DevOps documenta.
+- DevOps no reemplaza equipos.
 
 ---
 
-# 9. Onboarding para Nuevos Integrantes DevOpsCore
+# 9. Onboarding para Nuevos Integrantes DevOps
 
 ---
 
@@ -593,14 +594,14 @@ El `devops_report` documenta el trabajo del propio equipo DevOpsCore.
 
 | Área | Nivel |
 |---|---|
-| Git | Intermedio-avanzado |
-| CI/CD | Intermedio |
+| Git | Intermedio |
+| CI/CD | bajo-Intermedio |
 | DB | Intermedio |
 | Comunicación | Alta |
 
 ---
 
-## 9.3 Lo que NO es DevOpsCore
+## 9.3 Lo que NO es DevOps
 
 - No desarrolla features.
 - No reemplaza equipos.
@@ -696,7 +697,7 @@ Produce:
 | Versión | Fecha | Autor | Cambios |
 |---|---|---|---|
 | 1.0 | Sprint 2 | DevOps Lead | Versión inicial |
-| 1.1 | Sprint 3 | DevOpsCore | Integración loreRepo y sistema analítico |
+| 1.1 | Sprint 3 | DevOps | Integración loreRepo y sistema analítico |
 
 ---
 
